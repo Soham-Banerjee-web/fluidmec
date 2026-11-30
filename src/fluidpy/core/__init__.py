@@ -74,6 +74,20 @@ from .continuity import (
     venturi_flow_rate,
 )
 
+from .pipe_flow import (
+    relative_roughness,
+    laminar_friction_factor,
+    haaland_friction_factor,
+    swamee_jain_friction_factor,
+    colebrook_friction_factor,
+    darcy_friction_factor,
+    darcy_head_loss,
+    minor_head_loss,
+    pressure_loss,
+    extended_bernoulli_head,
+    pump_power,
+)
+
 __all__ = [
     "reynolds_number",
     "froude_number",
@@ -131,4 +145,15 @@ __all__ = [
     "compressible_continuity_velocity",
     "mass_conservation_residual",
     "venturi_flow_rate",
+    "relative_roughness",
+    "laminar_friction_factor",
+    "haaland_friction_factor",
+    "swamee_jain_friction_factor",
+    "colebrook_friction_factor",
+    "darcy_friction_factor",
+    "darcy_head_loss",
+    "minor_head_loss",
+    "pressure_loss",
+    "extended_bernoulli_head",
+    "pump_power",
 ]
