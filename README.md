@@ -13,5 +13,4 @@ SI units are required. Only scalar Reynolds number is implemented; other namespa
 
 [![PyPI version](https://img.shields.io/pypi/v/fluidmec)](https://pypi.org/project/fluidmec/)
 [![Python versions](https://img.shields.io/pypi/pyversions/fluidmec)](https://pypi.org/project/fluidmec/)
-[![Downloads](https://pepy.tech/badge/fluidmec)](https://pepy.tech/project/fluidmec)
 [![License](https://img.shields.io/pypi/l/fluidmec)](https://github.com/Soham-Banerjee-web/fluidmec/blob/main/LICENSE)
