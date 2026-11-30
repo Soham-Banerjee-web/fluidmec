@@ -48,6 +48,19 @@ from .hydrostatic_forces import (
     buoyancy_force,
 )
 
+from .bernoulli import (
+    velocity_head,
+    piezometric_head,
+    total_energy_head,
+    dynamic_pressure,
+    stagnation_pressure,
+    bernoulli_pressure,
+    bernoulli_velocity,
+    torricelli_velocity,
+    ideal_discharge,
+    bernoulli_residual,
+)
+
 
 __all__ = [
     "reynolds_number",
@@ -85,4 +98,14 @@ __all__ = [
     "integrated_pressure_force",
     "integrated_centre_of_pressure",
     "buoyancy_force",
+    "velocity_head",
+    "piezometric_head",
+    "total_energy_head",
+    "dynamic_pressure",
+    "stagnation_pressure",
+    "bernoulli_pressure",
+    "bernoulli_velocity",
+    "torricelli_velocity",
+    "ideal_discharge",
+    "bernoulli_residual",
 ]
