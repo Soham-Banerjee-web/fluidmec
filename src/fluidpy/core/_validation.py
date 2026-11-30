@@ -5,7 +5,7 @@ These utilities provide consistent input validation
 and output formatting across engineering modules.
 """
 
-import numpy as np
+from ._dependencies import np
 from numpy.typing import ArrayLike
 
 

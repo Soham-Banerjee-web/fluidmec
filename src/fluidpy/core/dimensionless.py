@@ -5,7 +5,7 @@ calculations for fluid mechanics.
 All inputs use SI units.
 """
 
-import numpy as np
+from ._dependencies import np
 from numpy.typing import ArrayLike
 
 from ._validation import (
