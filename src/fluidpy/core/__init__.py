@@ -14,6 +14,18 @@ from .boundary_layer import (
     stokes_boundary_layer_thickness,
 )
 
+from .properties import (
+    kinematic_viscosity,
+    dynamic_viscosity,
+    water_density,
+    water_dynamic_viscosity,
+    water_kinematic_viscosity,
+    air_density,
+    reduced_gravity,
+    specific_weight,
+    specific_gravity,
+)
+
 __all__ = [
     "reynolds_number",
     "froude_number",
@@ -25,4 +37,13 @@ __all__ = [
     "keulegan_carpenter_number",
     "oscillatory_frequency_parameter",
     "stokes_boundary_layer_thickness",
+    "kinematic_viscosity",
+    "dynamic_viscosity",
+    "water_density",
+    "water_dynamic_viscosity",
+    "water_kinematic_viscosity",
+    "air_density",
+    "reduced_gravity",
+    "specific_weight",
+    "specific_gravity",
 ]
