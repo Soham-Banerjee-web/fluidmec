@@ -24,7 +24,8 @@ Re = reynolds_number(
 )
 
 fig, axes = plt.subplots(
-    2, 3,
+    2,
+    3,
     figsize=(16, 9),
 )
 
@@ -61,9 +62,7 @@ datasets = [
     ),
 ]
 
-for ax, data in zip(
-    axes.flat, datasets
-):
+for ax, data in zip(axes.flat, datasets):
     values, title, ylabel, colour = data
 
     ax.plot(

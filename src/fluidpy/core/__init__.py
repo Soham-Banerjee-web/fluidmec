@@ -60,7 +60,19 @@ from .bernoulli import (
     ideal_discharge,
     bernoulli_residual,
 )
-
+from .continuity import (
+    volumetric_flow_rate,
+    mass_flow_rate,
+    circular_area,
+    rectangular_area,
+    annular_area,
+    hydraulic_diameter,
+    flow_velocity,
+    continuity_velocity,
+    compressible_continuity_velocity,
+    mass_conservation_residual,
+    venturi_flow_rate,
+)
 
 __all__ = [
     "reynolds_number",
@@ -108,4 +120,15 @@ __all__ = [
     "torricelli_velocity",
     "ideal_discharge",
     "bernoulli_residual",
+    "volumetric_flow_rate",
+    "mass_flow_rate",
+    "circular_area",
+    "rectangular_area",
+    "annular_area",
+    "hydraulic_diameter",
+    "flow_velocity",
+    "continuity_velocity",
+    "compressible_continuity_velocity",
+    "mass_conservation_residual",
+    "venturi_flow_rate",
 ]

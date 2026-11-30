@@ -17,17 +17,13 @@ height = np.linspace(0.1, 5, 300)
 
 angles = [30, 45, 60, 90]
 
-fig, axes = plt.subplots(
-    2, 3, figsize=(18, 10)
-)
+fig, axes = plt.subplots(2, 3, figsize=(18, 10))
 
 # 1. Pressure distribution
 
 depth = np.linspace(0, 3, 200)
 
-pressure = hydrostatic_pressure(
-    depth, rho, g
-)
+pressure = hydrostatic_pressure(depth, rho, g)
 
 axes[0, 0].plot(
     pressure / 1000,
@@ -59,7 +55,6 @@ axes[0, 0].legend()
 # 2. Force versus gate length
 
 for angle in angles:
-
     force = rectangular_gate_force(
         width,
         height,
@@ -112,7 +107,6 @@ axes[0, 2].legend()
 # 4. Moment about the upper hinge
 
 for angle in angles:
-
     force = rectangular_gate_force(
         width,
         height,
@@ -126,9 +120,7 @@ for angle in angles:
         angle=angle,
     )
 
-    lever_arm = cp / np.sin(
-        np.deg2rad(angle)
-    )
+    lever_arm = cp / np.sin(np.deg2rad(angle))
 
     moment = hydrostatic_moment(
         force,
@@ -166,9 +158,7 @@ axes[1, 1].plot(
     linewidth=2.5,
 )
 
-axes[1, 1].set_title(
-    "Centre of Pressure Offset"
-)
+axes[1, 1].set_title("Centre of Pressure Offset")
 
 axes[1, 1].set_xlabel("Top edge depth (m)")
 axes[1, 1].set_ylabel("CP - centroid (m)")
@@ -176,34 +166,21 @@ axes[1, 1].set_ylabel("CP - centroid (m)")
 
 # 6. Numerical convergence
 
-points = np.array([
-    3, 5, 11, 21, 51, 101, 201
-])
+points = np.array([3, 5, 11, 21, 51, 101, 201])
 
 errors = []
 spacing = []
 
 for n in points:
-
     h = np.linspace(0, 3, n)
 
-    p = hydrostatic_pressure(
-        h, rho
-    )
+    p = hydrostatic_pressure(h, rho)
 
-    numerical_cp = (
-        integrated_centre_of_pressure(
-            h, p, width
-        )
-    )
+    numerical_cp = integrated_centre_of_pressure(h, p, width)
 
-    errors.append(
-        abs(numerical_cp - 2)
-    )
+    errors.append(abs(numerical_cp - 2))
 
-    spacing.append(
-        3 / (n - 1)
-    )
+    spacing.append(3 / (n - 1))
 
 spacing = np.asarray(spacing)
 

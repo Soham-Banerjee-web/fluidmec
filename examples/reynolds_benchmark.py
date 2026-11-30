@@ -10,10 +10,7 @@ velocities = np.linspace(0, 10, 100_000)
 
 start = time.perf_counter()
 
-scalar_results = np.array([
-    reynolds_number(u, 1, 1e-6)
-    for u in velocities
-])
+scalar_results = np.array([reynolds_number(u, 1, 1e-6) for u in velocities])
 
 scalar_time = time.perf_counter() - start
 
@@ -21,9 +18,7 @@ scalar_time = time.perf_counter() - start
 
 start = time.perf_counter()
 
-vector_results = reynolds_number(
-    velocities, 1, 1e-6
-)
+vector_results = reynolds_number(velocities, 1, 1e-6)
 
 vector_time = time.perf_counter() - start
 

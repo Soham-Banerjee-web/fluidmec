@@ -1,4 +1,3 @@
-
 import numpy as np
 import matplotlib.pyplot as plt
 
@@ -23,11 +22,7 @@ x = np.linspace(0, 10, 500)
 D_inlet = 0.4
 D_throat = 0.2
 
-diameter = (
-    D_inlet
-    - (D_inlet - D_throat)
-    * np.exp(-((x - 5) / 1.2)**2)
-)
+diameter = D_inlet - (D_inlet - D_throat) * np.exp(-(((x - 5) / 1.2) ** 2))
 
 area = np.pi * diameter**2 / 4
 
@@ -57,14 +52,14 @@ H = total_energy_head(
 )
 
 residual = bernoulli_residual(
-    p1, u1,
-    pressure, velocity,
+    p1,
+    u1,
+    pressure,
+    velocity,
     density=rho,
 )
 
-fig, axes = plt.subplots(
-    2, 3, figsize=(18, 10)
-)
+fig, axes = plt.subplots(2, 3, figsize=(18, 10))
 
 # 1. Venturi geometry
 
@@ -126,20 +121,24 @@ ax.legend()
 ax = axes[1, 0]
 
 ax.plot(
-    x, hp,
+    x,
+    hp,
     linewidth=2,
     label="Hydraulic grade line",
 )
 
 ax.plot(
-    x, H,
+    x,
+    H,
     linewidth=2,
     linestyle="--",
     label="Energy grade line",
 )
 
 ax.fill_between(
-    x, hp, H,
+    x,
+    hp,
+    H,
     alpha=0.2,
     label="Velocity head",
 )
@@ -157,12 +156,9 @@ ax = axes[1, 1]
 head = np.linspace(0, 20, 300)
 
 for d in [0.05, 0.1, 0.15, 0.2]:
-
     opening_area = np.pi * d**2 / 4
 
-    discharge = ideal_discharge(
-        opening_area, head
-    )
+    discharge = ideal_discharge(opening_area, head)
 
     ax.plot(
         head,
@@ -221,17 +217,10 @@ plt.savefig(
     bbox_inches="tight",
 )
 
-print(
-    f"Maximum velocity: {velocity.max():.4f} m/s"
-)
+print(f"Maximum velocity: {velocity.max():.4f} m/s")
 
-print(
-    f"Minimum pressure: {pressure.min()/1000:.4f} kPa"
-)
+print(f"Minimum pressure: {pressure.min() / 1000:.4f} kPa")
 
-print(
-    f"Maximum energy residual: "
-    f"{np.max(np.abs(residual)):.3e} m"
-)
+print(f"Maximum energy residual: {np.max(np.abs(residual)):.3e} m")
 
 plt.show()

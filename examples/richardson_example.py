@@ -12,25 +12,11 @@ gravity_values = [0.05, 0.15, 0.25, 0.45]
 plt.figure(figsize=(10, 6))
 
 for g_prime in gravity_values:
+    Ri = richardson_number(velocity, length, g_prime)
 
-    Ri = richardson_number(
-        velocity,
-        length,
-        g_prime
-    )
+    plt.plot(velocity, Ri, label=f"g' = {g_prime} m/s²")
 
-    plt.plot(
-        velocity,
-        Ri,
-        label=f"g' = {g_prime} m/s²"
-    )
-
-plt.axhline(
-    1,
-    linestyle="--",
-    color="black",
-    label="Equal buoyancy and inertia scales"
-)
+plt.axhline(1, linestyle="--", color="black", label="Equal buoyancy and inertia scales")
 
 plt.xlabel("Flow velocity (m/s)")
 plt.ylabel("Bulk Richardson number")

@@ -13,7 +13,6 @@ diameters = [0.0005, 0.001, 0.002, 0.005]
 plt.figure(figsize=(10, 6))
 
 for diameter in diameters:
-
     We = weber_number(
         density=density,
         velocity=velocity,

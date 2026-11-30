@@ -13,7 +13,6 @@ diameters = [0.5, 1.0, 1.5, 2.0]
 plt.figure(figsize=(10, 6))
 
 for diameter in diameters:
-
     frequency = vortex_shedding_frequency(
         strouhal=strouhal,
         velocity=velocity,

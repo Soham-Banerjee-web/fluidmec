@@ -7,10 +7,7 @@ depth = 2.0
 
 velocity = np.linspace(0, 10, 200)
 
-Fr = froude_number(
-    velocity=velocity,
-    length=depth
-)
+Fr = froude_number(velocity=velocity, length=depth)
 
 critical_velocity = np.sqrt(9.81 * depth)
 
@@ -18,16 +15,12 @@ plt.figure(figsize=(10, 6))
 
 plt.plot(velocity, Fr, label="Froude number")
 
-plt.axhline(
-    1,
-    linestyle="--",
-    label="Critical flow"
-)
+plt.axhline(1, linestyle="--", label="Critical flow")
 
 plt.axvline(
     critical_velocity,
     linestyle=":",
-    label=f"Critical velocity = {critical_velocity:.2f} m/s"
+    label=f"Critical velocity = {critical_velocity:.2f} m/s",
 )
 
 plt.xlabel("Flow velocity (m/s)")

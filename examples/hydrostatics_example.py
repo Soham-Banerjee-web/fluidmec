@@ -16,30 +16,21 @@ depth = np.linspace(0, 100, 501)
 
 # Uniform density profiles
 
-freshwater_pressure = hydrostatic_pressure(
-    depth, WATER_DENSITY
-)
+freshwater_pressure = hydrostatic_pressure(depth, WATER_DENSITY)
 
-seawater_pressure = hydrostatic_pressure(
-    depth, SEAWATER_DENSITY
-)
+seawater_pressure = hydrostatic_pressure(depth, SEAWATER_DENSITY)
 
 # Illustrative stratified density profile
 
-density_profile = 1000 + 25 * (
-    1 - np.exp(-depth / 20)
-)
+density_profile = 1000 + 25 * (1 - np.exp(-depth / 20))
 
-stratified = stratified_pressure(
-    depth, density_profile
-)
+stratified = stratified_pressure(depth, density_profile)
 
-absolute = absolute_pressure(
-    depth, SEAWATER_DENSITY
-)
+absolute = absolute_pressure(depth, SEAWATER_DENSITY)
 
 fig, axes = plt.subplots(
-    1, 3,
+    1,
+    3,
     figsize=(17, 7),
 )
 

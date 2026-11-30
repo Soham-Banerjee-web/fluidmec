@@ -12,7 +12,6 @@ periods = [4, 6, 8, 12]
 plt.figure(figsize=(10, 6))
 
 for period in periods:
-
     kc = keulegan_carpenter_number(
         velocity=velocity,
         period=period,
