@@ -1,0 +1,126 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fluidpy"
+version = "0.1.0.dev0"
+description = "Reusable fluid mechanics calculations and solvers"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["numpy>=1.24", "scipy>=1.10"]
+
+[project.optional-dependencies]
+dev = ["pytest", "ruff", "sympy", "mkdocs"]
+visualization = ["matplotlib"]
+units = ["pint"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--disable-plugin-autoload -ra"
+pythonpath = ["src"]
+
+
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fluidpy"
+version = "0.1.0"
+description = "Scientific Python library for fluid mechanics, hydraulics and computational fluid dynamics."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+
+authors = [
+    {name = "Soham Banerjee"}
+]
+
+keywords = [
+    "fluid mechanics",
+    "fluid dynamics",
+    "hydraulics",
+    "CFD",
+    "hydrodynamics",
+    "scientific computing",
+    "coastal engineering",
+    "offshore engineering",
+    "open channel flow",
+    "engineering"
+]
+
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Education",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering",
+    "Topic :: Scientific/Engineering :: Physics",
+    "Topic :: Scientific/Engineering :: Mathematics",
+    "Operating System :: OS Independent"
+]
+
+dependencies = [
+    "numpy>=1.24"
+]
+
+[project.optional-dependencies]
+
+dev = [
+    "pytest>=8.0",
+    "pytest-cov>=5.0",
+    "ruff>=0.9",
+    "build>=1.2",
+    "twine>=6.0"
+]
+
+visualization = [
+    "matplotlib>=3.7"
+]
+
+numerics = [
+    "scipy>=1.11"
+]
+
+units = [
+    "pint>=0.24"
+]
+
+docs = [
+    "mkdocs>=1.6",
+    "mkdocs-material>=9.5",
+    "mkdocstrings[python]>=0.26"
+]
+
+[project.urls]
+Homepage = "https://github.com/Soham-Banerjee-web/Fluidpy"
+Repository = "https://github.com/Soham-Banerjee-web/Fluidpy"
+Issues = "https://github.com/Soham-Banerjee-web/Fluidpy/issues"
+Documentation = "https://soham-banerjee-web.github.io/Fluidpy/"
+Changelog = "https://github.com/Soham-Banerjee-web/Fluidpy/blob/main/CHANGELOG.md"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--disable-plugin-autoload -ra"
+
+[tool.ruff]
+line-length = 88
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
+
+[tool.coverage.run]
+source = ["fluidpy"]
+
+[tool.coverage.report]
+show_missing = true
+fail_under = 95
