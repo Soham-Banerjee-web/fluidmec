@@ -1,7 +1,7 @@
 import matplotlib.pyplot as plt
 import numpy as np
 
-from fluidpy.core import richardson_number
+from fluidmec.core import richardson_number
 
 velocity = np.linspace(0.1, 3, 300)
 

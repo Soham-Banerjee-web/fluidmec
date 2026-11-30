@@ -1,5 +1,5 @@
 """
-Boundary layer calculations for FluidPy.
+Boundary layer calculations for Fluidmec.
 """
 
 from numpy.typing import ArrayLike

@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from fluidpy.core import weber_number
+from fluidmec.core import weber_number
 
 
 def test_scalar_weber():

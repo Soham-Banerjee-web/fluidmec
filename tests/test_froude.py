@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from fluidpy.core import froude_number
+from fluidmec.core import froude_number
 
 
 def test_scalar_froude():

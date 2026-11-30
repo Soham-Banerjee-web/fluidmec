@@ -1,7 +1,7 @@
 import matplotlib.pyplot as plt
 import numpy as np
 
-from fluidpy.core import (
+from fluidmec.core import (
     hydrostatic_moment,
     hydrostatic_pressure,
     integrated_centre_of_pressure,

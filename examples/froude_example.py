@@ -1,7 +1,7 @@
 import matplotlib.pyplot as plt
 import numpy as np
 
-from fluidpy.core import froude_number
+from fluidmec.core import froude_number
 
 depth = 2.0
 

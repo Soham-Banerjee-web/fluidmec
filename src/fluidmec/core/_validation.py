@@ -1,5 +1,5 @@
 """
-Internal validation utilities for FluidPy.
+Internal validation utilities for Fluidmec.
 
 These utilities provide consistent input validation
 and output formatting across engineering modules.

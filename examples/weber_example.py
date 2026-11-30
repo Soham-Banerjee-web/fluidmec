@@ -1,7 +1,7 @@
 import matplotlib.pyplot as plt
 import numpy as np
 
-from fluidpy.core import weber_number
+from fluidmec.core import weber_number
 
 velocity = np.linspace(0, 3, 300)
 

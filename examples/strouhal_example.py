@@ -1,7 +1,7 @@
 import matplotlib.pyplot as plt
 import numpy as np
 
-from fluidpy.core import vortex_shedding_frequency
+from fluidmec.core import vortex_shedding_frequency
 
 velocity = np.linspace(0, 5, 300)
 

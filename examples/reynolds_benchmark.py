@@ -2,7 +2,7 @@ import time
 
 import numpy as np
 
-from fluidpy.core import reynolds_number
+from fluidmec.core import reynolds_number
 
 velocities = np.linspace(0, 10, 100_000)
 

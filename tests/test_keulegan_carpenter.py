@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from fluidpy.core import (
+from fluidmec.core import (
     keulegan_carpenter_number,
     oscillatory_frequency_parameter,
     strouhal_number,

@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from fluidpy.core import (
+from fluidmec.core import (
     absolute_pressure,
     hydrostatic_depth,
     hydrostatic_pressure,

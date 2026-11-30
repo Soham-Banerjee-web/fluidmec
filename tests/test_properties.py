@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from fluidpy.core import (
+from fluidmec.core import (
     air_density,
     dynamic_viscosity,
     kinematic_viscosity,

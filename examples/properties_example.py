@@ -1,7 +1,7 @@
 import matplotlib.pyplot as plt
 import numpy as np
 
-from fluidpy.core import (
+from fluidmec.core import (
     air_density,
     reynolds_number,
     water_density,

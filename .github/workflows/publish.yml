@@ -1,0 +1,119 @@
+name: Publish Fluidmec
+
+on:
+  workflow_dispatch:
+    inputs:
+      repository:
+        description: Publishing destination
+        required: true
+        default: testpypi
+        type: choice
+        options:
+          - testpypi
+          - pypi
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fluidmec-publication
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install -e ".[dev]"
+          python -m pip install build twine
+
+      - name: Check dependencies
+        run: python -m pip check
+
+      - name: Run regression tests and coverage
+        run: >
+          python -m pytest
+          --disable-plugin-autoload
+          -p pytest_cov.plugin
+          --cov=fluidmec.core
+          --cov-report=term-missing
+          --cov-fail-under=95
+
+      - name: Engineering verification
+        run: python scripts/verify_release.py
+
+      - name: Build package
+        run: python -m build
+
+      - name: Validate package
+        run: python -m twine check --strict dist/*
+
+      - name: Verify wheel installation
+        run: |
+          python -m venv /tmp/wheel-test
+          /tmp/wheel-test/bin/python -m pip install dist/*.whl
+          /tmp/wheel-test/bin/python -m pip check
+          /tmp/wheel-test/bin/python scripts/verify_release.py
+
+      - name: Verify source distribution
+        run: |
+          python -m venv /tmp/source-test
+          /tmp/source-test/bin/python -m pip install dist/*.tar.gz
+          /tmp/source-test/bin/python -m pip check
+          /tmp/source-test/bin/python scripts/verify_release.py
+
+      - name: Store distributions
+        uses: actions/upload-artifact@v4
+        with:
+          name: fluidmec-distributions
+          path: dist/
+
+  testpypi:
+    if: inputs.repository == 'testpypi'
+    needs: build
+    runs-on: ubuntu-latest
+
+    environment:
+      name: testpypi
+      url: https://test.pypi.org/project/fluidmec/
+
+    permissions:
+      id-token: write
+
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: fluidmec-distributions
+          path: dist/
+
+      - uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          repository-url: https://test.pypi.org/legacy/
+
+  pypi:
+    if: inputs.repository == 'pypi'
+    needs: build
+    runs-on: ubuntu-latest
+
+    environment:
+      name: pypi
+      url: https://pypi.org/project/fluidmec/
+
+    permissions:
+      id-token: write
+
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: fluidmec-distributions
+          path: dist/
+
+      - uses: pypa/gh-action-pypi-publish@release/v1

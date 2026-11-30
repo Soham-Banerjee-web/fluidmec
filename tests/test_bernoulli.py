@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from fluidpy.core import (
+from fluidmec.core import (
     bernoulli_pressure,
     bernoulli_residual,
     bernoulli_velocity,

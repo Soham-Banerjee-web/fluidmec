@@ -1,6 +1,6 @@
 import pytest
 
-from fluidpy.core import reynolds_number
+from fluidmec.core import reynolds_number
 
 
 @pytest.mark.parametrize("u, expected", [(2, 1e6), (-2, 1e6), (0, 0)])

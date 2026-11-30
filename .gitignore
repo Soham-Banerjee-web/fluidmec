@@ -1,7 +1,54 @@
 .venv/
-__pycache__/
+.release-test/
+.pypi-test/
+.testpypi-env/
+dist/
+build/
 *.egg-info/
+__pycache__/
 .pytest_cache/
-.ruff_cache/
+.coverage
+htmlcov/
+.env
+.pypirc
+# Virtual environments
+.venv/
+venv/
+.release-test/
+.pypi-test/
+.testpypi-env/
+
+# Build artifacts
 build/
 dist/
+*.egg-info/
+
+# Generated documentation
+site/
+
+# Testing and coverage
+.coverage
+.coverage.*
+htmlcov/
+.pytest_cache/
+.ruff_cache/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Temporary migration scripts
+rename_project.py
+fix_imports.py
+*.bak
+
+# Credentials
+.env
+.pypirc
+*.pem
+*.key
+
+# IDE configuration
+.vscode/
+.idea/

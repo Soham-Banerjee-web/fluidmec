@@ -2,7 +2,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.colors import LogNorm
 
-from fluidpy.core import reynolds_number
+from fluidmec.core import reynolds_number
 
 velocity = np.geomspace(0.001, 5, 300)
 diameter = np.geomspace(0.001, 2, 300)

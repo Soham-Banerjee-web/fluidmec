@@ -1,4 +1,4 @@
-# FluidPy
+# Fluidmec
 
 Development documentation.
 

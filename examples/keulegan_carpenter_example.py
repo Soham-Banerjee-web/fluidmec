@@ -1,7 +1,7 @@
 import matplotlib.pyplot as plt
 import numpy as np
 
-from fluidpy.core import keulegan_carpenter_number
+from fluidmec.core import keulegan_carpenter_number
 
 velocity = np.linspace(0, 3, 300)
 

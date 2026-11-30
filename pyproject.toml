@@ -4,12 +4,12 @@ requires = ["setuptools>=77", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "fluidpy"
+name = "fluidmec"
 version = "0.1.0"
 description = "Scientific Python library for fluid mechanics, hydraulics and computational fluid dynamics."
 readme = "README.md"
 requires-python = ">=3.10"
-license = "MIT"
+
 
 authors = [
     {name = "Soham Banerjee"}
@@ -88,7 +88,7 @@ target-version = "py310"
 select = ["E", "F", "W", "I"]
 
 [tool.coverage.run]
-source = ["fluidpy"]
+source = ["fluidmec"]
 
 [tool.coverage.report]
 show_missing = true

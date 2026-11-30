@@ -1,7 +1,7 @@
 import matplotlib.pyplot as plt
 import numpy as np
 
-from fluidpy.core import (
+from fluidmec.core import (
     critical_depth,
     hydraulic_jump_energy_loss,
     hydraulic_radius,

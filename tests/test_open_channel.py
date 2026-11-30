@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from fluidpy.core import (
+from fluidmec.core import (
     chezy_velocity,
     critical_depth,
     flow_regime,

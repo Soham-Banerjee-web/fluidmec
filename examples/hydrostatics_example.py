@@ -1,12 +1,12 @@
 import matplotlib.pyplot as plt
 import numpy as np
 
-from fluidpy.core import (
+from fluidmec.core import (
     absolute_pressure,
     hydrostatic_pressure,
     stratified_pressure,
 )
-from fluidpy.core.constants import (
+from fluidmec.core.constants import (
     SEAWATER_DENSITY,
     WATER_DENSITY,
 )

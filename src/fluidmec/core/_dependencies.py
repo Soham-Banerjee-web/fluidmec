@@ -5,7 +5,7 @@ try:
 
 except ImportError as exc:
     raise ImportError(
-        "FluidPy could not initialise NumPy. "
+        "Fluidmec could not initialise NumPy. "
         "Check your Python and NumPy compatibility "
         "and verify that NumPy can be imported independently."
     ) from exc

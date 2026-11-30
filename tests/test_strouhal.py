@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from fluidpy.core import (
+from fluidmec.core import (
     strouhal_number,
     vortex_shedding_frequency,
 )

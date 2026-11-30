@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from fluidpy.core._validation import (
+from fluidmec.core._validation import (
     as_float_array,
     format_output,
     validate_non_negative,

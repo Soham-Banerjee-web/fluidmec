@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from fluidpy.core import (
+from fluidmec.core import (
     circular_area,
     colebrook_friction_factor,
     darcy_friction_factor,

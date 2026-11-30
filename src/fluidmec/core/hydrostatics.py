@@ -1,5 +1,5 @@
 """
-Hydrostatic pressure calculations for FluidPy.
+Hydrostatic pressure calculations for Fluidmec.
 
 All dimensional quantities use SI units.
 Depth is measured positively downwards.

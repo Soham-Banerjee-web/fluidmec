@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from fluidpy.core import (
+from fluidmec.core import (
     buoyancy_force,
     centre_of_pressure,
     circular_gate_centre_of_pressure,

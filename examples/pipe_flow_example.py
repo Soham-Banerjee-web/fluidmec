@@ -1,7 +1,7 @@
 import matplotlib.pyplot as plt
 import numpy as np
 
-from fluidpy.core import (
+from fluidmec.core import (
     circular_area,
     colebrook_friction_factor,
     darcy_head_loss,

@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from fluidpy.core import (
+from fluidmec.core import (
     oscillatory_frequency_parameter,
     stokes_boundary_layer_thickness,
 )

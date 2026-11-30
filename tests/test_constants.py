@@ -1,6 +1,6 @@
 import pytest
 
-from fluidpy.core.constants import (
+from fluidmec.core.constants import (
     AIR_DENSITY,
     AIR_DYNAMIC_VISCOSITY,
     AIR_KINEMATIC_VISCOSITY,
