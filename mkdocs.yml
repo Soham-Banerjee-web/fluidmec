@@ -1,1 +1,113 @@
 site_name: Fluidmec
+site_description: Scientific Python library for fluid mechanics and computational engineering
+site_author: Soham Banerjee
+site_url: https://soham-banerjee-web.github.io/fluidmec/
+
+repo_name: Soham-Banerjee-web/fluidmec
+repo_url: https://github.com/Soham-Banerjee-web/fluidmec
+
+copyright: Copyright &copy; 2026 Soham Banerjee
+
+theme:
+  name: material
+
+  palette:
+    - scheme: default
+      primary: blue
+      accent: cyan
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+
+    - scheme: slate
+      primary: blue
+      accent: cyan
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - navigation.tracking
+    - search.highlight
+    - search.suggest
+    - content.code.copy
+    - content.code.annotate
+    - toc.follow
+
+  icon:
+    repo: fontawesome/brands/github
+    logo: material/waves
+
+plugins:
+  - search
+  - mkdocstrings:
+      handlers:
+        python:
+          paths:
+            - src
+          options:
+            docstring_style: numpy
+            show_source: true
+            show_root_heading: true
+            show_signature_annotations: true
+            separate_signature: true
+            members_order: source
+            show_symbol_type_heading: true
+            show_symbol_type_toc: true
+            filters:
+              - "!^_"
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.highlight
+  - pymdownx.inlinehilite
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.arithmatex:
+      generic: true
+
+extra_javascript:
+  - javascripts/mathjax.js
+  - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/Soham-Banerjee-web/fluidmec
+
+    - icon: fontawesome/brands/python
+      link: https://pypi.org/project/fluidmec/
+
+nav:
+  - Home: index.md
+
+  - Getting Started:
+      - Installation: installation.md
+      - Quick Start: quickstart.md
+
+  - API Reference:
+      - Physical Constants: api/constants.md
+      - Dimensionless Numbers: api/dimensionless.md
+      - Fluid Properties: api/properties.md
+      - Boundary Layers: api/boundary_layer.md
+      - Hydrostatics: api/hydrostatics.md
+      - Hydrostatic Forces: api/hydrostatic_forces.md
+      - Bernoulli Equation: api/bernoulli.md
+      - Continuity: api/continuity.md
+      - Pipe Flow: api/pipe_flow.md
+      - Open Channel Flow: api/open_channel.md
+
+  - Engineering Validation: validation.md
+  - Development Roadmap: roadmap.md
+  - Changelog: changelog.md
