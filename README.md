@@ -5,7 +5,6 @@
 [![PyPI](https://img.shields.io/pypi/v/fluidmec?color=blue)](https://pypi.org/project/fluidmec/)
 [![Python](https://img.shields.io/pypi/pyversions/fluidmec)](https://pypi.org/project/fluidmec/)
 [![License](https://img.shields.io/github/license/Soham-Banerjee-web/Fluidmec)](https://github.com/Soham-Banerjee-web/Fluidmec/blob/main/LICENSE)
-[![CI](https://github.com/Soham-Banerjee-web/Fluidmec/actions/workflows/ci.yml/badge.svg)](https://github.com/Soham-Banerjee-web/Fluidmec/actions/workflows/ci.yml)
 [![Documentation](https://img.shields.io/badge/docs-online-blue)](https://soham-banerjee-web.github.io/fluidmec/)
 [![Development status](https://img.shields.io/badge/status-early%20development-orange)](https://pypi.org/project/fluidmec/)
 
