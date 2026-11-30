@@ -10,6 +10,10 @@ from .dimensionless import (
     oscillatory_frequency_parameter,
 )
 
+from .boundary_layer import (
+    stokes_boundary_layer_thickness,
+)
+
 __all__ = [
     "reynolds_number",
     "froude_number",
@@ -20,4 +24,5 @@ __all__ = [
     "vortex_shedding_frequency",
     "keulegan_carpenter_number",
     "oscillatory_frequency_parameter",
+    "stokes_boundary_layer_thickness",
 ]

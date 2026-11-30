@@ -403,7 +403,7 @@ def oscillatory_frequency_parameter(
     kinematic_viscosity: float | np.ndarray,
 ) -> float | np.ndarray:
     """
-    Calculate the oscillatory flow frequency parameter.
+    Calculate the oscillatory frequency parameter.
 
     Formula
     -------
@@ -421,12 +421,7 @@ def oscillatory_frequency_parameter(
     Returns
     -------
     float or numpy.ndarray
-        Dimensionless frequency parameter.
-
-    Examples
-    --------
-    >>> oscillatory_frequency_parameter(1, 10, 1e-6)
-    100000.0
+        Dimensionless oscillatory frequency parameter.
     """
 
     length = np.asarray(length, dtype=float)
