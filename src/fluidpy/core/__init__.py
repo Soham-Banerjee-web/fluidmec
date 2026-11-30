@@ -4,6 +4,10 @@ from .dimensionless import (
     richardson_number,
     gradient_richardson_number,
     weber_number,
+    strouhal_number,
+    vortex_shedding_frequency,
+    keulegan_carpenter_number,
+    oscillatory_frequency_parameter,
 )
 
 __all__ = [
@@ -12,4 +16,8 @@ __all__ = [
     "richardson_number",
     "gradient_richardson_number",
     "weber_number",
+    "strouhal_number",
+    "vortex_shedding_frequency",
+    "keulegan_carpenter_number",
+    "oscillatory_frequency_parameter",
 ]

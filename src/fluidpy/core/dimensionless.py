@@ -212,3 +212,242 @@ def weber_number(
     )
 
     return float(result) if result.ndim == 0 else result
+
+def strouhal_number(
+    frequency: float | np.ndarray,
+    length: float | np.ndarray,
+    velocity: float | np.ndarray,
+) -> float | np.ndarray:
+    """
+    Calculate the dimensionless Strouhal number.
+
+    Formula
+    -------
+    St = f * L / abs(U)
+
+    Parameters
+    ----------
+    frequency : float or numpy.ndarray
+        Oscillation frequency in Hz.
+    length : float or numpy.ndarray
+        Characteristic length in metres.
+    velocity : float or numpy.ndarray
+        Characteristic fluid velocity in m/s.
+
+    Returns
+    -------
+    float or numpy.ndarray
+        Dimensionless Strouhal number.
+
+    Raises
+    ------
+    ValueError
+        If inputs are non-finite, frequency is negative,
+        length is non-positive, or velocity is zero.
+
+    Examples
+    --------
+    >>> strouhal_number(0.4, 1.0, 2.0)
+    0.2
+    """
+
+    frequency = np.asarray(frequency, dtype=float)
+    length = np.asarray(length, dtype=float)
+    velocity = np.asarray(velocity, dtype=float)
+
+    if not np.all(np.isfinite(frequency)):
+        raise ValueError("Frequency must be finite.")
+
+    if not np.all(np.isfinite(length)):
+        raise ValueError("Length must be finite.")
+
+    if not np.all(np.isfinite(velocity)):
+        raise ValueError("Velocity must be finite.")
+
+    if np.any(frequency < 0):
+        raise ValueError("Frequency must be non-negative.")
+
+    if np.any(length <= 0):
+        raise ValueError("Length must be positive.")
+
+    if np.any(velocity == 0):
+        raise ValueError("Velocity must be non-zero.")
+
+    result = frequency * length / np.abs(velocity)
+
+    return float(result) if result.ndim == 0 else result
+def vortex_shedding_frequency(
+    strouhal: float | np.ndarray,
+    velocity: float | np.ndarray,
+    length: float | np.ndarray,
+) -> float | np.ndarray:
+    """
+    Calculate vortex shedding frequency.
+
+    Formula
+    -------
+    f = St * abs(U) / L
+
+    Parameters
+    ----------
+    strouhal : float or numpy.ndarray
+        Dimensionless Strouhal number.
+    velocity : float or numpy.ndarray
+        Incoming fluid velocity in m/s.
+    length : float or numpy.ndarray
+        Characteristic length in metres.
+
+    Returns
+    -------
+    float or numpy.ndarray
+        Predicted shedding frequency in Hz.
+
+    Notes
+    -----
+    The supplied Strouhal number must be appropriate
+    for the geometry and flow regime.
+
+    Examples
+    --------
+    >>> vortex_shedding_frequency(0.2, 2.0, 1.0)
+    0.4
+    """
+
+    strouhal = np.asarray(strouhal, dtype=float)
+    velocity = np.asarray(velocity, dtype=float)
+    length = np.asarray(length, dtype=float)
+
+    if not np.all(np.isfinite(strouhal)):
+        raise ValueError("Strouhal number must be finite.")
+
+    if not np.all(np.isfinite(velocity)):
+        raise ValueError("Velocity must be finite.")
+
+    if not np.all(np.isfinite(length)):
+        raise ValueError("Length must be finite.")
+
+    if np.any(strouhal < 0):
+        raise ValueError(
+            "Strouhal number must be non-negative."
+        )
+
+    if np.any(length <= 0):
+        raise ValueError("Length must be positive.")
+
+    result = strouhal * np.abs(velocity) / length
+
+    return float(result) if result.ndim == 0 else result
+def keulegan_carpenter_number(
+    velocity: float | np.ndarray,
+    period: float | np.ndarray,
+    length: float | np.ndarray,
+) -> float | np.ndarray:
+    """
+    Calculate the Keulegan-Carpenter number.
+
+    Formula
+    -------
+    KC = abs(U) * T / L
+
+    Parameters
+    ----------
+    velocity : float or numpy.ndarray
+        Maximum oscillatory velocity in m/s.
+    period : float or numpy.ndarray
+        Oscillation period in seconds.
+    length : float or numpy.ndarray
+        Characteristic length in metres.
+
+    Returns
+    -------
+    float or numpy.ndarray
+        Dimensionless Keulegan-Carpenter number.
+
+    Raises
+    ------
+    ValueError
+        If inputs are non-finite, period is
+        non-positive, or length is non-positive.
+
+    Examples
+    --------
+    >>> keulegan_carpenter_number(1.5, 8, 1)
+    12.0
+    """
+
+    velocity = np.asarray(velocity, dtype=float)
+    period = np.asarray(period, dtype=float)
+    length = np.asarray(length, dtype=float)
+
+    if not np.all(np.isfinite(velocity)):
+        raise ValueError("Velocity must be finite.")
+
+    if not np.all(np.isfinite(period)):
+        raise ValueError("Period must be finite.")
+
+    if not np.all(np.isfinite(length)):
+        raise ValueError("Length must be finite.")
+
+    if np.any(period <= 0):
+        raise ValueError("Period must be positive.")
+
+    if np.any(length <= 0):
+        raise ValueError("Length must be positive.")
+
+    result = np.abs(velocity) * period / length
+
+    return float(result) if result.ndim == 0 else result
+def oscillatory_frequency_parameter(
+    length: float | np.ndarray,
+    period: float | np.ndarray,
+    kinematic_viscosity: float | np.ndarray,
+) -> float | np.ndarray:
+    """
+    Calculate the oscillatory flow frequency parameter.
+
+    Formula
+    -------
+    beta = L**2 / (nu * T)
+
+    Parameters
+    ----------
+    length : float or numpy.ndarray
+        Characteristic length in metres.
+    period : float or numpy.ndarray
+        Oscillation period in seconds.
+    kinematic_viscosity : float or numpy.ndarray
+        Kinematic viscosity in m²/s.
+
+    Returns
+    -------
+    float or numpy.ndarray
+        Dimensionless frequency parameter.
+
+    Examples
+    --------
+    >>> oscillatory_frequency_parameter(1, 10, 1e-6)
+    100000.0
+    """
+
+    length = np.asarray(length, dtype=float)
+    period = np.asarray(period, dtype=float)
+    kinematic_viscosity = np.asarray(
+        kinematic_viscosity, dtype=float
+    )
+
+    for name, value in (
+        ("Length", length),
+        ("Period", period),
+        ("Kinematic viscosity", kinematic_viscosity),
+    ):
+        if not np.all(np.isfinite(value)):
+            raise ValueError(f"{name} must be finite.")
+
+        if np.any(value <= 0):
+            raise ValueError(f"{name} must be positive.")
+
+    result = length**2 / (
+        kinematic_viscosity * period
+    )
+
+    return float(result) if result.ndim == 0 else result
