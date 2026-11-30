@@ -3,6 +3,7 @@ from .dimensionless import (
     froude_number,
     richardson_number,
     gradient_richardson_number,
+    weber_number,
 )
 
 __all__ = [
@@ -10,4 +11,5 @@ __all__ = [
     "froude_number",
     "richardson_number",
     "gradient_richardson_number",
+    "weber_number",
 ]

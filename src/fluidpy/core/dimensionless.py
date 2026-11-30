@@ -136,3 +136,79 @@ def gradient_richardson_number(
     result = n_squared / velocity_gradient**2
 
     return float(result) if result.ndim == 0 else result
+
+def weber_number(
+    density: float | np.ndarray,
+    velocity: float | np.ndarray,
+    length: float | np.ndarray,
+    surface_tension: float | np.ndarray,
+) -> float | np.ndarray:
+    """
+    Calculate the dimensionless Weber number.
+
+    Formula
+    -------
+    We = rho * U**2 * L / sigma
+
+    Parameters
+    ----------
+    density : float or numpy.ndarray
+        Fluid density in kg/m³.
+    velocity : float or numpy.ndarray
+        Relative fluid velocity in m/s.
+    length : float or numpy.ndarray
+        Characteristic length in metres.
+    surface_tension : float or numpy.ndarray
+        Interfacial tension in N/m.
+
+    Returns
+    -------
+    float or numpy.ndarray
+        Dimensionless Weber number.
+
+    Raises
+    ------
+    ValueError
+        If inputs are non-finite or density, length,
+        or surface tension are non-positive.
+
+    Examples
+    --------
+    >>> weber_number(1000, 0.5, 0.002, 0.072)
+    6.944444444444445
+    """
+
+    density = np.asarray(density, dtype=float)
+    velocity = np.asarray(velocity, dtype=float)
+    length = np.asarray(length, dtype=float)
+    surface_tension = np.asarray(
+        surface_tension, dtype=float
+    )
+
+    if not np.all(np.isfinite(density)):
+        raise ValueError("Density must be finite.")
+
+    if not np.all(np.isfinite(velocity)):
+        raise ValueError("Velocity must be finite.")
+
+    if not np.all(np.isfinite(length)):
+        raise ValueError("Length must be finite.")
+
+    if not np.all(np.isfinite(surface_tension)):
+        raise ValueError("Surface tension must be finite.")
+
+    if np.any(density <= 0):
+        raise ValueError("Density must be positive.")
+
+    if np.any(length <= 0):
+        raise ValueError("Length must be positive.")
+
+    if np.any(surface_tension <= 0):
+        raise ValueError("Surface tension must be positive.")
+
+    result = (
+        density * velocity**2 * length
+        / surface_tension
+    )
+
+    return float(result) if result.ndim == 0 else result
