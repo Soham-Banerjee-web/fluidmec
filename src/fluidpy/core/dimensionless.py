@@ -9,6 +9,7 @@ def reynolds_number(velocity: float, length: float, kinematic_viscosity: float) 
     if length <= 0 or kinematic_viscosity <= 0:
         raise ValueError("Length and viscosity must be positive")
     return abs(velocity) * length / kinematic_viscosity
+
 def froude_number(
     velocity: float | np.ndarray,
     length: float | np.ndarray,
@@ -72,3 +73,66 @@ def froude_number(
         return float(result)
 
     return result
+
+def richardson_number(
+    velocity: float | np.ndarray,
+    length: float | np.ndarray,
+    reduced_gravity: float | np.ndarray,
+) -> float | np.ndarray:
+    """Calculate the bulk Richardson number using SI units."""
+
+    velocity = np.asarray(velocity, dtype=float)
+    length = np.asarray(length, dtype=float)
+    reduced_gravity = np.asarray(reduced_gravity, dtype=float)
+
+    if not np.all(np.isfinite(velocity)):
+        raise ValueError("Velocity must be finite.")
+
+    if not np.all(np.isfinite(length)):
+        raise ValueError("Length must be finite.")
+
+    if not np.all(np.isfinite(reduced_gravity)):
+        raise ValueError("Reduced gravity must be finite.")
+
+    if np.any(velocity == 0):
+        raise ValueError("Velocity must be non-zero.")
+
+    if np.any(length <= 0):
+        raise ValueError("Length must be positive.")
+
+    result = reduced_gravity * length / velocity**2
+
+    return float(result) if result.ndim == 0 else result
+
+
+def gradient_richardson_number(
+    density_gradient: float | np.ndarray,
+    velocity_gradient: float | np.ndarray,
+    reference_density: float = 1000.0,
+    gravity: float = 9.81,
+) -> float | np.ndarray:
+    """Calculate the gradient Richardson number."""
+
+    density_gradient = np.asarray(density_gradient, dtype=float)
+    velocity_gradient = np.asarray(velocity_gradient, dtype=float)
+
+    if not np.all(np.isfinite(density_gradient)):
+        raise ValueError("Density gradient must be finite.")
+
+    if not np.all(np.isfinite(velocity_gradient)):
+        raise ValueError("Velocity gradient must be finite.")
+
+    if np.any(velocity_gradient == 0):
+        raise ValueError("Velocity gradient must be non-zero.")
+
+    if not np.isfinite(reference_density) or reference_density <= 0:
+        raise ValueError("Reference density must be finite and positive.")
+
+    if not np.isfinite(gravity) or gravity <= 0:
+        raise ValueError("Gravity must be finite and positive.")
+
+    n_squared = -gravity * density_gradient / reference_density
+
+    result = n_squared / velocity_gradient**2
+
+    return float(result) if result.ndim == 0 else result
