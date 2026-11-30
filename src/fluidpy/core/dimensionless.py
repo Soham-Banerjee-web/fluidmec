@@ -2,13 +2,69 @@
 import math
 import numpy as np
 
-def reynolds_number(velocity: float, length: float, kinematic_viscosity: float) -> float:
-    """Return Re = |U| L / nu; inputs in m/s, m and m²/s."""
-    if not all(math.isfinite(x) for x in (velocity, length, kinematic_viscosity)):
-        raise ValueError("Inputs must be finite")
-    if length <= 0 or kinematic_viscosity <= 0:
-        raise ValueError("Length and viscosity must be positive")
-    return abs(velocity) * length / kinematic_viscosity
+def reynolds_number(
+    velocity: float | np.ndarray,
+    length: float | np.ndarray,
+    kinematic_viscosity: float | np.ndarray,
+) -> float | np.ndarray:
+    """
+    Calculate the dimensionless Reynolds number.
+
+    Formula
+    -------
+    Re = abs(U) * L / nu
+
+    Parameters
+    ----------
+    velocity : float or numpy.ndarray
+        Characteristic fluid velocity in m/s.
+    length : float or numpy.ndarray
+        Characteristic length in metres.
+    kinematic_viscosity : float or numpy.ndarray
+        Kinematic viscosity in m²/s.
+
+    Returns
+    -------
+    float or numpy.ndarray
+        Dimensionless Reynolds number.
+
+    Raises
+    ------
+    ValueError
+        If inputs are non-finite or length and
+        kinematic viscosity are non-positive.
+
+    Examples
+    --------
+    >>> reynolds_number(2, 0.5, 1e-6)
+    1000000.0
+    """
+
+    velocity = np.asarray(velocity, dtype=float)
+    length = np.asarray(length, dtype=float)
+    kinematic_viscosity = np.asarray(
+        kinematic_viscosity, dtype=float
+    )
+
+    if not np.all(np.isfinite(velocity)):
+        raise ValueError("Velocity must be finite.")
+
+    for name, value in (
+        ("Length", length),
+        ("Kinematic viscosity", kinematic_viscosity),
+    ):
+        if not np.all(np.isfinite(value)):
+            raise ValueError(f"{name} must be finite.")
+
+        if np.any(value <= 0):
+            raise ValueError(f"{name} must be positive.")
+
+    result = (
+        np.abs(velocity) * length
+        / kinematic_viscosity
+    )
+
+    return float(result) if result.ndim == 0 else result
 
 def froude_number(
     velocity: float | np.ndarray,
