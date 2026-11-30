@@ -2,19 +2,18 @@ import numpy as np
 import pytest
 
 from fluidpy.core import (
-    pressure_head,
-    velocity_head,
-    piezometric_head,
-    total_energy_head,
-    dynamic_pressure,
-    stagnation_pressure,
     bernoulli_pressure,
-    bernoulli_velocity,
-    torricelli_velocity,
-    ideal_discharge,
     bernoulli_residual,
+    bernoulli_velocity,
+    dynamic_pressure,
+    ideal_discharge,
+    piezometric_head,
+    pressure_head,
+    stagnation_pressure,
+    torricelli_velocity,
+    total_energy_head,
+    velocity_head,
 )
-
 
 # Velocity head
 

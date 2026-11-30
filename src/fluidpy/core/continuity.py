@@ -10,19 +10,18 @@ The Venturi solver assumes steady, incompressible flow
 through a contraction.
 """
 
-from ._dependencies import np
 from numpy.typing import ArrayLike
 
+from ._dependencies import np
 from ._validation import (
     as_float_array,
-    validate_positive,
-    validate_non_negative,
     format_output,
+    validate_non_negative,
+    validate_positive,
 )
-
 from .constants import (
-    WATER_DENSITY,
     ENGINEERING_GRAVITY,
+    WATER_DENSITY,
 )
 
 

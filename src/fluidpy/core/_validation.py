@@ -5,8 +5,9 @@ These utilities provide consistent input validation
 and output formatting across engineering modules.
 """
 
-from ._dependencies import np
 from numpy.typing import ArrayLike
+
+from ._dependencies import np
 
 
 def as_float_array(

@@ -7,7 +7,6 @@ from fluidpy.core import (
     strouhal_number,
 )
 
-
 # Keulegan-Carpenter number tests
 
 

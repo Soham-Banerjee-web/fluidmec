@@ -2,12 +2,12 @@
 Boundary layer calculations for FluidPy.
 """
 
-from ._dependencies import np
 from numpy.typing import ArrayLike
 
+from ._dependencies import np
 from ._validation import (
-    validate_positive,
     format_output,
+    validate_positive,
 )
 
 

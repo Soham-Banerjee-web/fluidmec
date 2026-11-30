@@ -5,15 +5,15 @@ calculations for fluid mechanics.
 All inputs use SI units.
 """
 
-from ._dependencies import np
 from numpy.typing import ArrayLike
 
+from ._dependencies import np
 from ._validation import (
     as_float_array,
-    validate_positive,
+    format_output,
     validate_non_negative,
     validate_non_zero,
-    format_output,
+    validate_positive,
 )
 
 

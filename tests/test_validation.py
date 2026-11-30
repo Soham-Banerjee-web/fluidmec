@@ -3,12 +3,11 @@ import pytest
 
 from fluidpy.core._validation import (
     as_float_array,
-    validate_positive,
+    format_output,
     validate_non_negative,
     validate_non_zero,
-    format_output,
+    validate_positive,
 )
-
 
 # Conversion tests
 

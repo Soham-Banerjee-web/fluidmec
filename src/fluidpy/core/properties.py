@@ -5,20 +5,19 @@ All dimensional inputs and outputs use SI units,
 except explicitly identified Celsius temperatures.
 """
 
-from ._dependencies import np
 from numpy.typing import ArrayLike
 
+from ._dependencies import np
 from ._validation import (
     as_float_array,
-    validate_positive,
     format_output,
+    validate_positive,
 )
-
 from .constants import (
-    ENGINEERING_GRAVITY,
-    ATMOSPHERIC_PRESSURE,
     AIR_GAS_CONSTANT,
+    ATMOSPHERIC_PRESSURE,
     CELSIUS_TO_KELVIN,
+    ENGINEERING_GRAVITY,
 )
 
 

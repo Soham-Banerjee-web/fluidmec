@@ -2,10 +2,9 @@ import numpy as np
 import pytest
 
 from fluidpy.core import (
-    richardson_number,
     gradient_richardson_number,
+    richardson_number,
 )
-
 
 # Bulk Richardson number tests
 

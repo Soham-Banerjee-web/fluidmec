@@ -1,15 +1,14 @@
-import numpy as np
 import matplotlib.pyplot as plt
+import numpy as np
 
 from fluidpy.core import (
-    pressure_head,
-    velocity_head,
-    total_energy_head,
-    dynamic_pressure,
     bernoulli_pressure,
     bernoulli_residual,
-    torricelli_velocity,
+    dynamic_pressure,
     ideal_discharge,
+    pressure_head,
+    total_energy_head,
+    velocity_head,
 )
 
 rho = 1000

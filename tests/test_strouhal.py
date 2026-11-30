@@ -6,7 +6,6 @@ from fluidpy.core import (
     vortex_shedding_frequency,
 )
 
-
 # Strouhal number tests
 
 

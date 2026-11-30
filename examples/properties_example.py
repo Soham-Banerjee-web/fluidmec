@@ -1,12 +1,12 @@
-import numpy as np
 import matplotlib.pyplot as plt
+import numpy as np
 
 from fluidpy.core import (
+    air_density,
+    reynolds_number,
     water_density,
     water_dynamic_viscosity,
     water_kinematic_viscosity,
-    air_density,
-    reynolds_number,
 )
 
 temperature = np.linspace(0, 100, 500)

@@ -2,19 +2,18 @@ import numpy as np
 import pytest
 
 from fluidpy.core import (
-    kinematic_viscosity,
+    air_density,
     dynamic_viscosity,
+    kinematic_viscosity,
+    reduced_gravity,
+    reynolds_number,
+    richardson_number,
+    specific_gravity,
+    specific_weight,
     water_density,
     water_dynamic_viscosity,
     water_kinematic_viscosity,
-    air_density,
-    reduced_gravity,
-    specific_weight,
-    specific_gravity,
-    reynolds_number,
-    richardson_number,
 )
-
 
 # Viscosity conversions
 

@@ -2,14 +2,13 @@ import numpy as np
 import pytest
 
 from fluidpy.core import (
-    hydrostatic_pressure,
     absolute_pressure,
-    pressure_head,
     hydrostatic_depth,
+    hydrostatic_pressure,
     pressure_difference,
+    pressure_head,
     stratified_pressure,
 )
-
 
 # Gauge pressure
 

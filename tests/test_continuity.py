@@ -2,21 +2,20 @@ import numpy as np
 import pytest
 
 from fluidpy.core import (
-    volumetric_flow_rate,
-    mass_flow_rate,
-    circular_area,
-    rectangular_area,
     annular_area,
-    hydraulic_diameter,
-    flow_velocity,
-    continuity_velocity,
-    compressible_continuity_velocity,
-    mass_conservation_residual,
-    venturi_flow_rate,
     bernoulli_pressure,
     bernoulli_residual,
+    circular_area,
+    compressible_continuity_velocity,
+    continuity_velocity,
+    flow_velocity,
+    hydraulic_diameter,
+    mass_conservation_residual,
+    mass_flow_rate,
+    rectangular_area,
+    venturi_flow_rate,
+    volumetric_flow_rate,
 )
-
 
 # Volumetric flow rate
 

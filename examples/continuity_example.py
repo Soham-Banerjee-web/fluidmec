@@ -1,15 +1,14 @@
-import numpy as np
 import matplotlib.pyplot as plt
+import numpy as np
 
 from fluidpy.core import (
-    circular_area,
-    continuity_velocity,
-    mass_flow_rate,
-    hydraulic_diameter,
-    venturi_flow_rate,
-    compressible_continuity_velocity,
     bernoulli_pressure,
     bernoulli_residual,
+    circular_area,
+    compressible_continuity_velocity,
+    continuity_velocity,
+    mass_flow_rate,
+    venturi_flow_rate,
 )
 
 rho = 1000

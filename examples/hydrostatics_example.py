@@ -1,15 +1,14 @@
-import numpy as np
 import matplotlib.pyplot as plt
+import numpy as np
 
 from fluidpy.core import (
-    hydrostatic_pressure,
     absolute_pressure,
+    hydrostatic_pressure,
     stratified_pressure,
 )
-
 from fluidpy.core.constants import (
-    WATER_DENSITY,
     SEAWATER_DENSITY,
+    WATER_DENSITY,
 )
 
 depth = np.linspace(0, 100, 501)

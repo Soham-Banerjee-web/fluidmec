@@ -1,12 +1,12 @@
-import numpy as np
 import matplotlib.pyplot as plt
+import numpy as np
 
 from fluidpy.core import (
-    hydrostatic_pressure,
-    rectangular_gate_force,
-    rectangular_gate_centre_of_pressure,
     hydrostatic_moment,
+    hydrostatic_pressure,
     integrated_centre_of_pressure,
+    rectangular_gate_centre_of_pressure,
+    rectangular_gate_force,
 )
 
 rho = 1000

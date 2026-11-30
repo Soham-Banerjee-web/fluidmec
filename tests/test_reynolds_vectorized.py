@@ -2,9 +2,9 @@ import numpy as np
 import pytest
 
 from fluidpy.core import (
-    reynolds_number,
     keulegan_carpenter_number,
     oscillatory_frequency_parameter,
+    reynolds_number,
 )
 
 

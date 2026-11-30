@@ -2,19 +2,18 @@ import numpy as np
 import pytest
 
 from fluidpy.core import (
-    hydrostatic_pressure,
-    hydrostatic_force,
-    centre_of_pressure,
-    rectangular_gate_force,
-    rectangular_gate_centre_of_pressure,
-    circular_gate_force,
-    circular_gate_centre_of_pressure,
-    hydrostatic_moment,
-    integrated_pressure_force,
-    integrated_centre_of_pressure,
     buoyancy_force,
+    centre_of_pressure,
+    circular_gate_centre_of_pressure,
+    circular_gate_force,
+    hydrostatic_force,
+    hydrostatic_moment,
+    hydrostatic_pressure,
+    integrated_centre_of_pressure,
+    integrated_pressure_force,
+    rectangular_gate_centre_of_pressure,
+    rectangular_gate_force,
 )
-
 
 # General hydrostatic force
 

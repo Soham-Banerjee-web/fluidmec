@@ -1,17 +1,17 @@
-import numpy as np
 import matplotlib.pyplot as plt
+import numpy as np
 
 from fluidpy.core import (
-    reynolds_number,
     circular_area,
-    volumetric_flow_rate,
-    laminar_friction_factor,
     colebrook_friction_factor,
-    haaland_friction_factor,
-    swamee_jain_friction_factor,
     darcy_head_loss,
+    haaland_friction_factor,
+    laminar_friction_factor,
     minor_head_loss,
     pump_power,
+    reynolds_number,
+    swamee_jain_friction_factor,
+    volumetric_flow_rate,
 )
 
 rho = 1000

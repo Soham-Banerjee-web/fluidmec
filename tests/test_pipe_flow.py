@@ -2,22 +2,21 @@ import numpy as np
 import pytest
 
 from fluidpy.core import (
-    relative_roughness,
-    laminar_friction_factor,
-    haaland_friction_factor,
-    swamee_jain_friction_factor,
+    circular_area,
     colebrook_friction_factor,
     darcy_friction_factor,
     darcy_head_loss,
+    extended_bernoulli_head,
+    haaland_friction_factor,
+    laminar_friction_factor,
     minor_head_loss,
     pressure_loss,
-    extended_bernoulli_head,
     pump_power,
+    relative_roughness,
     reynolds_number,
-    circular_area,
+    swamee_jain_friction_factor,
     volumetric_flow_rate,
 )
-
 
 # Relative roughness
 

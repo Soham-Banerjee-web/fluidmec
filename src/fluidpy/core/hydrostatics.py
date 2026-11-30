@@ -5,19 +5,18 @@ All dimensional quantities use SI units.
 Depth is measured positively downwards.
 """
 
-from ._dependencies import np
 from numpy.typing import ArrayLike
 
+from ._dependencies import np
 from ._validation import (
     as_float_array,
-    validate_positive,
-    validate_non_negative,
     format_output,
+    validate_non_negative,
+    validate_positive,
 )
-
 from .constants import (
-    ENGINEERING_GRAVITY,
     ATMOSPHERIC_PRESSURE,
+    ENGINEERING_GRAVITY,
     WATER_DENSITY,
 )
 
