@@ -1,36 +1,48 @@
+"""
+Boundary layer calculations for FluidPy.
+"""
+
 import numpy as np
+from numpy.typing import ArrayLike
+
+from ._validation import (
+    validate_positive,
+    format_output,
+)
 
 
 def stokes_boundary_layer_thickness(
-    kinematic_viscosity: float | np.ndarray,
-    period: float | np.ndarray,
+    kinematic_viscosity: ArrayLike,
+    period: ArrayLike,
 ) -> float | np.ndarray:
     """
-    Calculate Stokes oscillatory boundary layer thickness.
+    Calculate Stokes boundary layer thickness.
 
-    Formula
-    -------
     delta = sqrt(nu * T / pi)
+
+    Parameters
+    ----------
+    kinematic_viscosity : ArrayLike
+        Kinematic viscosity in m²/s.
+    period : ArrayLike
+        Oscillation period in seconds.
 
     Returns
     -------
     float or numpy.ndarray
         Boundary layer thickness in metres.
+
+    Notes
+    -----
+    Assumes the classical laminar sinusoidal
+    oscillatory boundary layer over a flat wall.
     """
 
-    nu = np.asarray(kinematic_viscosity, dtype=float)
-    period = np.asarray(period, dtype=float)
+    nu = validate_positive(
+        kinematic_viscosity,
+        "Kinematic viscosity",
+    )
 
-    for name, value in (
-        ("Kinematic viscosity", nu),
-        ("Period", period),
-    ):
-        if not np.all(np.isfinite(value)):
-            raise ValueError(f"{name} must be finite.")
+    period = validate_positive(period, "Period")
 
-        if np.any(value <= 0):
-            raise ValueError(f"{name} must be positive.")
-
-    result = np.sqrt(nu * period / np.pi)
-
-    return float(result) if result.ndim == 0 else result
+    return format_output(np.sqrt(nu * period / np.pi))

@@ -5,9 +5,7 @@ from fluidpy.core import froude_number
 
 
 def test_scalar_froude():
-    assert froude_number(3, 2) == pytest.approx(
-        3 / np.sqrt(9.81 * 2)
-    )
+    assert froude_number(3, 2) == pytest.approx(3 / np.sqrt(9.81 * 2))
 
 
 def test_zero_velocity():
@@ -29,19 +27,13 @@ def test_array_input():
     velocities = np.array([1, 2, 3, 4])
     expected = velocities / np.sqrt(9.81 * 2)
 
-    np.testing.assert_allclose(
-        froude_number(velocities, 2),
-        expected
-    )
+    np.testing.assert_allclose(froude_number(velocities, 2), expected)
 
 
 def test_array_depth():
     depths = np.array([1, 2, 3])
 
-    np.testing.assert_allclose(
-        froude_number(3, depths),
-        3 / np.sqrt(9.81 * depths)
-    )
+    np.testing.assert_allclose(froude_number(3, depths), 3 / np.sqrt(9.81 * depths))
 
 
 @pytest.mark.parametrize("length", [0, -1, np.nan, np.inf])

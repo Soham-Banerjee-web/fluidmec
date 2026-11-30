@@ -5,21 +5,15 @@ from fluidpy.core import weber_number
 
 
 def test_scalar_weber():
-    assert weber_number(
-        1000, 0.5, 0.002, 0.072
-    ) == pytest.approx(6.944444444444445)
+    assert weber_number(1000, 0.5, 0.002, 0.072) == pytest.approx(6.944444444444445)
 
 
 def test_zero_velocity():
-    assert weber_number(
-        1000, 0, 0.002, 0.072
-    ) == 0
+    assert weber_number(1000, 0, 0.002, 0.072) == 0
 
 
 def test_negative_velocity():
-    assert weber_number(
-        1000, -0.5, 0.002, 0.072
-    ) == weber_number(
+    assert weber_number(1000, -0.5, 0.002, 0.072) == weber_number(
         1000, 0.5, 0.002, 0.072
     )
 
@@ -27,16 +21,16 @@ def test_negative_velocity():
 def test_velocity_array():
     velocities = np.array([0.5, 1, 2])
 
-    expected = np.array([
-        6.944444444444445,
-        27.77777777777778,
-        111.11111111111111,
-    ])
+    expected = np.array(
+        [
+            6.944444444444445,
+            27.77777777777778,
+            111.11111111111111,
+        ]
+    )
 
     np.testing.assert_allclose(
-        weber_number(
-            1000, velocities, 0.002, 0.072
-        ),
+        weber_number(1000, velocities, 0.002, 0.072),
         expected,
     )
 
@@ -47,9 +41,7 @@ def test_length_array():
     expected = 1000 * 0.5**2 * lengths / 0.072
 
     np.testing.assert_allclose(
-        weber_number(
-            1000, 0.5, lengths, 0.072
-        ),
+        weber_number(1000, 0.5, lengths, 0.072),
         expected,
     )
 
@@ -58,9 +50,7 @@ def test_broadcasting():
     velocities = np.array([[1], [2]])
     lengths = np.array([0.001, 0.002, 0.003])
 
-    result = weber_number(
-        1000, velocities, lengths, 0.072
-    )
+    result = weber_number(1000, velocities, lengths, 0.072)
 
     assert result.shape == (2, 3)
 
@@ -70,33 +60,25 @@ def test_broadcasting():
     )
 
 
-@pytest.mark.parametrize(
-    "density", [0, -1, np.nan, np.inf]
-)
+@pytest.mark.parametrize("density", [0, -1, np.nan, np.inf])
 def test_invalid_density(density):
     with pytest.raises(ValueError):
         weber_number(density, 1, 0.002, 0.072)
 
 
-@pytest.mark.parametrize(
-    "length", [0, -1, np.nan, np.inf]
-)
+@pytest.mark.parametrize("length", [0, -1, np.nan, np.inf])
 def test_invalid_length(length):
     with pytest.raises(ValueError):
         weber_number(1000, 1, length, 0.072)
 
 
-@pytest.mark.parametrize(
-    "sigma", [0, -1, np.nan, np.inf]
-)
+@pytest.mark.parametrize("sigma", [0, -1, np.nan, np.inf])
 def test_invalid_surface_tension(sigma):
     with pytest.raises(ValueError):
         weber_number(1000, 1, 0.002, sigma)
 
 
-@pytest.mark.parametrize(
-    "velocity", [np.nan, np.inf, -np.inf]
-)
+@pytest.mark.parametrize("velocity", [np.nan, np.inf, -np.inf])
 def test_invalid_velocity(velocity):
     with pytest.raises(ValueError):
         weber_number(1000, velocity, 0.002, 0.072)
