@@ -1,6 +1,6 @@
 """Dimensionless flow parameters in SI units."""
 import math
-
+import numpy as np
 
 def reynolds_number(velocity: float, length: float, kinematic_viscosity: float) -> float:
     """Return Re = |U| L / nu; inputs in m/s, m and m²/s."""
@@ -9,3 +9,66 @@ def reynolds_number(velocity: float, length: float, kinematic_viscosity: float) 
     if length <= 0 or kinematic_viscosity <= 0:
         raise ValueError("Length and viscosity must be positive")
     return abs(velocity) * length / kinematic_viscosity
+def froude_number(
+    velocity: float | np.ndarray,
+    length: float | np.ndarray,
+    gravity: float = 9.81
+) -> float | np.ndarray:
+    """
+    Calculate the dimensionless Froude number.
+
+    Formula
+    -------
+    Fr = abs(U) / sqrt(g * L)
+
+    Parameters
+    ----------
+    velocity : float or numpy.ndarray
+        Fluid velocity in m/s.
+    length : float or numpy.ndarray
+        Characteristic length in metres.
+    gravity : float, optional
+        Gravitational acceleration in m/s².
+        Default is 9.81.
+
+    Returns
+    -------
+    float or numpy.ndarray
+        Dimensionless Froude number.
+
+    Raises
+    ------
+    ValueError
+        If inputs are non-finite, or if length
+        or gravity is non-positive.
+
+    Examples
+    --------
+    >>> froude_number(3.0, 2.0)
+    0.6772854614785964
+    """
+
+    velocity = np.asarray(velocity, dtype=float)
+    length = np.asarray(length, dtype=float)
+
+    # Validate inputs
+    if not np.all(np.isfinite(velocity)):
+        raise ValueError("Velocity must be finite.")
+
+    if not np.all(np.isfinite(length)):
+        raise ValueError("Length must be finite.")
+
+    if np.any(length <= 0):
+        raise ValueError("Length must be positive.")
+
+    if not np.isfinite(gravity) or gravity <= 0:
+        raise ValueError("Gravity must be finite and positive.")
+
+    # Calculate Froude number
+    result = np.abs(velocity) / np.sqrt(gravity * length)
+
+    # Return a float for scalar inputs
+    if result.ndim == 0:
+        return float(result)
+
+    return result
