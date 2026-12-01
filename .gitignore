@@ -52,3 +52,6 @@ fix_imports.py
 # IDE configuration
 .vscode/
 .idea/
+
+# Generated scientific outputs
+outputs/

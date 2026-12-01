@@ -91,7 +91,6 @@ extra:
 
 nav:
   - Home: index.md
-
   - Getting Started:
       - Installation: installation.md
       - Quick Start: quickstart.md
@@ -107,7 +106,8 @@ nav:
       - Continuity: api/continuity.md
       - Pipe Flow: api/pipe_flow.md
       - Open Channel Flow: api/open_channel.md
-
+  - Wave Mechanics:
+    - Fundamental Parameters: api/waves/parameters.md
   - Engineering Validation: validation.md
   - Development Roadmap: roadmap.md
   - Changelog: changelog.md
