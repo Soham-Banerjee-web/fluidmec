@@ -1,5 +1,17 @@
 """Wave mechanics calculations and numerical tools."""
 
+from .dispersion import (
+    deep_water_wave_number,
+    deep_water_wavelength,
+    dispersion_angular_frequency,
+    dispersion_derivative,
+    dispersion_period,
+    dispersion_residual,
+    shallow_water_wave_number,
+    shallow_water_wavelength,
+    solve_wave_number,
+    solve_wavelength,
+)
 from .parameters import (
     angular_frequency,
     dimensionless_amplitude,
@@ -18,10 +30,20 @@ from .parameters import (
 
 __all__ = [
     "angular_frequency",
+    "deep_water_wave_number",
+    "deep_water_wavelength",
     "dimensionless_amplitude",
     "dimensionless_depth",
+    "dispersion_angular_frequency",
+    "dispersion_derivative",
+    "dispersion_period",
+    "dispersion_residual",
     "phase_velocity",
     "relative_water_depth",
+    "shallow_water_wave_number",
+    "shallow_water_wavelength",
+    "solve_wave_number",
+    "solve_wavelength",
     "wave_amplitude",
     "wave_frequency",
     "wave_height",

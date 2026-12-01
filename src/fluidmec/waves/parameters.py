@@ -456,4 +456,3 @@ def wave_regime(
         return str(result.item())
 
     return result
-
