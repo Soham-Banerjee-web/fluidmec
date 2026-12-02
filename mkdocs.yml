@@ -111,6 +111,7 @@ nav:
       - Dispersion Relation: api/waves/dispersion.md
       - Phase and Group Velocity: api/waves/velocity.md
       - Linear Airy Wave Theory: api/waves/airy.md
+      - Wave Particle Kinematics: api/waves/kinematics.md
   - Engineering Validation: validation.md
   - Development Roadmap: roadmap.md
   - Changelog: changelog.md

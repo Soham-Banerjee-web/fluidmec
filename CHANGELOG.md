@@ -63,6 +63,20 @@ This project follows Semantic Versioning.
 - Added optional animated Airy wave propagation GIF.
 - Added mathematical documentation, SI units, coordinate
   conventions and physical applicability limitations.
+### Added
+
+- First-order horizontal and vertical wave particle velocities.
+- First-order horizontal and vertical particle accelerations.
+- Horizontal and vertical orbital displacement amplitudes.
+- Analytical particle displacement and position calculations.
+- Maximum orbital velocity and acceleration components.
+- Stable depth-factor reuse from the Airy wave module.
+- Vectorised spatial, temporal and multi-wave calculations.
+- Physical validation of incompressibility and irrotationality.
+- Numerical differentiation and boundary-condition tests.
+- High-resolution wave kinematics analysis figure.
+- Animated first-order particle orbital trajectories.
+- Wave particle kinematics API documentation.
 
 ### Changed
 
