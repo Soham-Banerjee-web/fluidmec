@@ -13,35 +13,25 @@ htmlcov/
 .pypirc
 # Virtual environments
 .venv/
-venv/
 .release-test/
 .pypi-test/
 .testpypi-env/
 
 # Build artifacts
-build/
 dist/
+build/
 *.egg-info/
 
-# Generated documentation
-site/
-
-# Testing and coverage
-.coverage
-.coverage.*
-htmlcov/
-.pytest_cache/
-.ruff_cache/
-
-# Python cache
+# Cache and coverage
 __pycache__/
 *.pyc
-*.pyo
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
 
-# Temporary migration scripts
-rename_project.py
-fix_imports.py
-*.bak
+# Documentation output
+site/
 
 # Credentials
 .env
@@ -49,9 +39,11 @@ fix_imports.py
 *.pem
 *.key
 
-# IDE configuration
-.vscode/
-.idea/
+# Migration scripts
+rename_project.py
+fix_imports.py
+*.bak
+'@ | Add-Content -Encoding ascii .gitignore
 
-# Generated scientific outputs
+# Generated scientific visualisations and simulation outputs
 outputs/
