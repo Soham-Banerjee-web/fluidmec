@@ -112,6 +112,8 @@ nav:
       - Phase and Group Velocity: api/waves/velocity.md
       - Linear Airy Wave Theory: api/waves/airy.md
       - Wave Particle Kinematics: api/waves/kinematics.md
+      - Wave-Induced Dynamic Pressure: api/waves/pressure.md
+      - Wave Energy and Power: api/waves/energy.md
   - Engineering Validation: validation.md
   - Development Roadmap: roadmap.md
   - Changelog: changelog.md

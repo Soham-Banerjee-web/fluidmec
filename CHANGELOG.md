@@ -63,6 +63,17 @@ This project follows Semantic Versioning.
 - Added optional animated Airy wave propagation GIF.
 - Added mathematical documentation, SI units, coordinate
   conventions and physical applicability limitations.
+  - Added mean regular-wave kinetic and potential energy.
+- Added total wave energy density and energy per wavelength.
+- Added finite-depth wave energy flux calculations.
+- Added deep-water and shallow-water power approximations.
+- Added spectral significant-wave-height energy calculations.
+- Added deep-water irregular-wave power estimation.
+- Added simplified wave energy converter power calculations.
+- Added independent numerical kinetic energy validation.
+- Added pressure-work energy flux validation.
+- Added high-resolution wave energy resource visualisation.
+- Added wave energy and power API documentation.
 ### Added
 
 - First-order horizontal and vertical wave particle velocities.

@@ -24,6 +24,20 @@ from .dispersion import (
     solve_wave_number,
     solve_wavelength,
 )
+from .energy import (
+    deep_water_irregular_wave_power,
+    deep_water_wave_power,
+    irregular_wave_energy_density,
+    shallow_water_wave_power,
+    wave_converter_power,
+    wave_energy_density,
+    wave_energy_flux,
+    wave_energy_per_wavelength,
+    wave_kinetic_energy,
+    wave_potential_energy,
+    wave_power_from_period,
+    wave_power_from_wave_number,
+)
 from .kinematics import (
     horizontal_orbital_amplitude,
     horizontal_particle_acceleration,
@@ -148,4 +162,16 @@ __all__ = [
     "wave_height_from_pressure_range",
     "wave_hydrostatic_pressure",
     "wave_pressure_amplitude",
+    "deep_water_irregular_wave_power",
+    "deep_water_wave_power",
+    "irregular_wave_energy_density",
+    "shallow_water_wave_power",
+    "wave_converter_power",
+    "wave_energy_density",
+    "wave_energy_flux",
+    "wave_energy_per_wavelength",
+    "wave_kinetic_energy",
+    "wave_potential_energy",
+    "wave_power_from_period",
+    "wave_power_from_wave_number",
 ]
