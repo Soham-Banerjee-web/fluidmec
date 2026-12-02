@@ -77,7 +77,21 @@ This project follows Semantic Versioning.
 - High-resolution wave kinematics analysis figure.
 - Animated first-order particle orbital trajectories.
 - Wave particle kinematics API documentation.
+### Added
 
+- Stable linear wave pressure response factors.
+- Pressure response calculation from wave period.
+- Hydrostatic pressure using upward-positive wave coordinates.
+- Wave-induced dynamic pressure and pressure amplitudes.
+- Total gauge and absolute wave pressure.
+- Configurable pressure reconstruction safeguards.
+- Surface elevation reconstruction from submerged pressure.
+- Wave-height reconstruction from pressure amplitude.
+- Wave-height reconstruction from peak-to-peak pressure.
+- Gauge and absolute sensor pressure baseline extraction.
+- Bernoulli and linear momentum equation validation.
+- High-resolution pressure and sensor reconstruction analysis.
+- Wave pressure API documentation.
 ### Changed
 
 - Renamed the project from FluidPy to Fluidmec.
