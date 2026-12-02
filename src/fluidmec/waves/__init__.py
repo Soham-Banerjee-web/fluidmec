@@ -24,6 +24,20 @@ from .dispersion import (
     solve_wave_number,
     solve_wavelength,
 )
+from .kinematics import (
+    horizontal_orbital_amplitude,
+    horizontal_particle_acceleration,
+    horizontal_particle_velocity,
+    orbital_acceleration_amplitudes,
+    orbital_velocity_amplitudes,
+    particle_acceleration,
+    particle_displacement,
+    particle_position,
+    particle_velocity,
+    vertical_orbital_amplitude,
+    vertical_particle_acceleration,
+    vertical_particle_velocity,
+)
 from .parameters import (
     angular_frequency,
     dimensionless_amplitude,
@@ -96,4 +110,16 @@ __all__ = [
     "wave_steepness",
     "wave_travel_time",
     "wavelength",
+    "horizontal_orbital_amplitude",
+    "horizontal_particle_acceleration",
+    "horizontal_particle_velocity",
+    "orbital_acceleration_amplitudes",
+    "orbital_velocity_amplitudes",
+    "particle_acceleration",
+    "particle_displacement",
+    "particle_position",
+    "particle_velocity",
+    "vertical_orbital_amplitude",
+    "vertical_particle_acceleration",
+    "vertical_particle_velocity",
 ]
