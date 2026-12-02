@@ -27,9 +27,23 @@ from .parameters import (
     wave_steepness,
     wavelength,
 )
+from .velocity import (
+    deep_water_group_velocity,
+    deep_water_phase_velocity,
+    group_velocity,
+    group_velocity_factor,
+    group_velocity_from_period,
+    phase_velocity_from_period,
+    phase_velocity_from_wave_number,
+    shallow_water_group_velocity,
+    shallow_water_phase_velocity,
+    wave_travel_time,
+)
 
 __all__ = [
     "angular_frequency",
+    "deep_water_group_velocity",
+    "deep_water_phase_velocity",
     "deep_water_wave_number",
     "deep_water_wavelength",
     "dimensionless_amplitude",
@@ -38,8 +52,15 @@ __all__ = [
     "dispersion_derivative",
     "dispersion_period",
     "dispersion_residual",
+    "group_velocity",
+    "group_velocity_factor",
+    "group_velocity_from_period",
     "phase_velocity",
+    "phase_velocity_from_period",
+    "phase_velocity_from_wave_number",
     "relative_water_depth",
+    "shallow_water_group_velocity",
+    "shallow_water_phase_velocity",
     "shallow_water_wave_number",
     "shallow_water_wavelength",
     "solve_wave_number",
@@ -51,5 +72,6 @@ __all__ = [
     "wave_period",
     "wave_regime",
     "wave_steepness",
+    "wave_travel_time",
     "wavelength",
 ]
