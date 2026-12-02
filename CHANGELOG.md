@@ -40,6 +40,29 @@ This project follows Semantic Versioning.
 - Physical input validation.
 - Automated unit tests.
 - Python packaging configuration.
+- Introduced the fluidmec.waves namespace.
+- Implemented 13 fundamental wave mechanics functions.
+- Added wave parameter conversions and depth classifications.
+- Added NumPy vectorisation and broadcasting support.
+- Added mathematical validation and regression tests.
+- Added scientific wave parameter visualisations.
+- Added API documentation with equations, SI units,
+  assumptions and physical limitations.
+- Added linear Airy wave theory calculations.
+- Added wave phase and free-surface elevation functions.
+- Added finite-depth velocity potential and stream function.
+- Added period-based wave field calculations using the
+  existing dispersion solver.
+- Added numerically stable hyperbolic depth attenuation.
+- Added explicit vertical coordinate validation.
+- Added free-surface and seabed boundary condition tests.
+- Added numerical validation of Laplace's equation.
+- Added potential and stream-function consistency tests.
+- Added vectorised spatial and temporal wave fields.
+- Added high-resolution scientific wave field visualisation.
+- Added optional animated Airy wave propagation GIF.
+- Added mathematical documentation, SI units, coordinate
+  conventions and physical applicability limitations.
 
 ### Changed
 
