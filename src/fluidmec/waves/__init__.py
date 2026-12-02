@@ -53,6 +53,20 @@ from .parameters import (
     wave_steepness,
     wavelength,
 )
+from .pressure import (
+    extract_wave_pressure,
+    pressure_correction_factor,
+    pressure_response_factor,
+    pressure_response_factor_from_period,
+    surface_elevation_from_pressure,
+    wave_absolute_pressure,
+    wave_dynamic_pressure,
+    wave_gauge_pressure,
+    wave_height_from_pressure_amplitude,
+    wave_height_from_pressure_range,
+    wave_hydrostatic_pressure,
+    wave_pressure_amplitude,
+)
 from .velocity import (
     deep_water_group_velocity,
     deep_water_phase_velocity,
@@ -122,4 +136,16 @@ __all__ = [
     "vertical_orbital_amplitude",
     "vertical_particle_acceleration",
     "vertical_particle_velocity",
+    "extract_wave_pressure",
+    "pressure_correction_factor",
+    "pressure_response_factor",
+    "pressure_response_factor_from_period",
+    "surface_elevation_from_pressure",
+    "wave_absolute_pressure",
+    "wave_dynamic_pressure",
+    "wave_gauge_pressure",
+    "wave_height_from_pressure_amplitude",
+    "wave_height_from_pressure_range",
+    "wave_hydrostatic_pressure",
+    "wave_pressure_amplitude",
 ]
