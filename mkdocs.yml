@@ -107,7 +107,10 @@ nav:
       - Pipe Flow: api/pipe_flow.md
       - Open Channel Flow: api/open_channel.md
   - Wave Mechanics:
-    - Fundamental Parameters: api/waves/parameters.md
+      - Fundamental Parameters: api/waves/parameters.md
+      - Dispersion Relation: api/waves/dispersion.md
+      - Phase and Group Velocity: api/waves/velocity.md
+      - Linear Airy Wave Theory: api/waves/airy.md
   - Engineering Validation: validation.md
   - Development Roadmap: roadmap.md
   - Changelog: changelog.md

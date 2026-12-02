@@ -1,5 +1,17 @@
 """Wave mechanics calculations and numerical tools."""
 
+from .airy import (
+    cosh_depth_factor,
+    sinh_depth_factor,
+    stream_function,
+    stream_function_from_period,
+    surface_elevation,
+    surface_elevation_from_period,
+    surface_elevation_time_derivative,
+    velocity_potential,
+    velocity_potential_from_period,
+    wave_phase,
+)
 from .dispersion import (
     deep_water_wave_number,
     deep_water_wavelength,
@@ -42,6 +54,7 @@ from .velocity import (
 
 __all__ = [
     "angular_frequency",
+    "cosh_depth_factor",
     "deep_water_group_velocity",
     "deep_water_phase_velocity",
     "deep_water_wave_number",
@@ -63,13 +76,22 @@ __all__ = [
     "shallow_water_phase_velocity",
     "shallow_water_wave_number",
     "shallow_water_wavelength",
+    "sinh_depth_factor",
     "solve_wave_number",
     "solve_wavelength",
+    "stream_function",
+    "stream_function_from_period",
+    "surface_elevation",
+    "surface_elevation_from_period",
+    "surface_elevation_time_derivative",
+    "velocity_potential",
+    "velocity_potential_from_period",
     "wave_amplitude",
     "wave_frequency",
     "wave_height",
     "wave_number",
     "wave_period",
+    "wave_phase",
     "wave_regime",
     "wave_steepness",
     "wave_travel_time",
