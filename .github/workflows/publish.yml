@@ -1,5 +1,4 @@
-
-name: Publish Fluidmec
+﻿name: Publish Fluidmec
 
 on:
   workflow_dispatch:
@@ -12,6 +11,10 @@ on:
         options:
           - testpypi
           - pypi
+      version:
+        description: Expected package version
+        required: true
+        type: string
 
 permissions:
   contents: read
@@ -24,9 +27,12 @@ jobs:
   build:
     runs-on: ubuntu-latest
 
+    outputs:
+      version: ${{ steps.metadata.outputs.version }}
+
     env:
       MPLBACKEND: Agg
-      EXPECTED_VERSION: "0.2.0"
+      REQUESTED_VERSION: ${{ inputs.version }}
 
     steps:
       - uses: actions/checkout@v4
@@ -36,8 +42,10 @@ jobs:
           python-version: "3.12"
 
       - name: Verify source version
+        id: metadata
         run: |
           git log -1 --oneline
+
           python - <<'PY'
           import os
           import tomllib
@@ -45,21 +53,27 @@ jobs:
           with open("pyproject.toml", "rb") as f:
               version = tomllib.load(f)["project"]["version"]
 
-          expected = os.environ["EXPECTED_VERSION"]
+          requested = os.environ["REQUESTED_VERSION"]
 
           print("Source version:", version)
-          print("Expected version:", expected)
+          print("Requested version:", requested)
 
-          if version != expected:
+          if version != requested:
               raise SystemExit(
-                  f"Version mismatch: {version} != {expected}"
+                  f"Version mismatch: {version} != {requested}"
               )
+
+          with open(os.environ["GITHUB_ENV"], "a") as f:
+              f.write(f"EXPECTED_VERSION={version}\n")
+
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write(f"version={version}\n")
           PY
 
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          python -m pip install -e ".[dev,visualization]"
+          python -m pip install -e ".[dev,visualization,docs]"
           python -m pip install build twine
 
       - name: Check dependencies
@@ -77,19 +91,28 @@ jobs:
       - name: Engineering verification
         run: python scripts/verify_release.py
 
+      - name: Code quality
+        run: python -m ruff check src tests
+
+      - name: Documentation verification
+        run: python -m mkdocs build --strict
+
       - name: Build fresh distributions
         run: |
-          python -m build --outdir "$RUNNER_TEMP/fluidmec-release"
+          python -m build \
+            --outdir "$RUNNER_TEMP/fluidmec-release"
 
-      - name: Verify distribution version
+      - name: Verify distribution metadata
         run: |
           python - <<'PY'
           import os
+          import tarfile
           import zipfile
           from pathlib import Path
           from email.parser import BytesParser
 
           version = os.environ["EXPECTED_VERSION"]
+
           directory = (
               Path(os.environ["RUNNER_TEMP"])
               / "fluidmec-release"
@@ -105,8 +128,8 @@ jobs:
               if p.is_file()
           }
 
-          print("Expected distributions:", expected)
-          print("Actual distributions:", actual)
+          print("Expected:", expected)
+          print("Actual:", actual)
 
           if actual != expected:
               raise SystemExit("Incorrect distribution files")
@@ -119,14 +142,34 @@ jobs:
                   if name.endswith(".dist-info/METADATA")
               )
 
-              metadata = BytesParser().parsebytes(
+              wheel_metadata = BytesParser().parsebytes(
                   archive.read(metadata_file)
               )
 
-          print("Wheel metadata version:", metadata["Version"])
+          source = next(directory.glob("*.tar.gz"))
 
-          if metadata["Version"] != version:
-              raise SystemExit("Incorrect wheel metadata version")
+          with tarfile.open(source, "r:gz") as archive:
+              metadata_file = next(
+                  member for member in archive.getmembers()
+                  if member.name.count("/") == 1
+                  and member.name.endswith("/PKG-INFO")
+              )
+
+              source_metadata = BytesParser().parsebytes(
+                  archive.extractfile(metadata_file).read()
+              )
+
+          for label, metadata in [
+              ("Wheel", wheel_metadata),
+              ("Source", source_metadata),
+          ]:
+              print(label, metadata["Name"], metadata["Version"])
+
+              if metadata["Name"].lower() != "fluidmec":
+                  raise SystemExit("Incorrect package name")
+
+              if metadata["Version"] != version:
+                  raise SystemExit("Incorrect package version")
 
           print("Distribution verification passed.")
           PY
@@ -146,7 +189,7 @@ jobs:
           /tmp/wheel-test/bin/python -m pip check
 
           /tmp/wheel-test/bin/python -c \
-            "from importlib.metadata import version; assert version('fluidmec') == '0.2.0'"
+            "import os; from importlib.metadata import version; assert version('fluidmec') == os.environ['EXPECTED_VERSION']"
 
           /tmp/wheel-test/bin/python scripts/verify_release.py
 
@@ -160,7 +203,7 @@ jobs:
           /tmp/source-test/bin/python -m pip check
 
           /tmp/source-test/bin/python -c \
-            "from importlib.metadata import version; assert version('fluidmec') == '0.2.0'"
+            "import os; from importlib.metadata import version; assert version('fluidmec') == os.environ['EXPECTED_VERSION']"
 
           /tmp/source-test/bin/python scripts/verify_release.py
 
@@ -183,6 +226,9 @@ jobs:
     permissions:
       id-token: write
 
+    env:
+      EXPECTED_VERSION: ${{ needs.build.outputs.version }}
+
     steps:
       - uses: actions/download-artifact@v4
         with:
@@ -192,8 +238,9 @@ jobs:
       - name: Confirm publishing files
         run: |
           ls -lh dist/
-          test -f dist/fluidmec-0.2.0-py3-none-any.whl
-          test -f dist/fluidmec-0.2.0.tar.gz
+
+          test -f "dist/fluidmec-${EXPECTED_VERSION}-py3-none-any.whl"
+          test -f "dist/fluidmec-${EXPECTED_VERSION}.tar.gz"
           test "$(find dist -type f | wc -l)" -eq 2
 
       - name: Publish to TestPyPI
@@ -215,6 +262,9 @@ jobs:
     permissions:
       id-token: write
 
+    env:
+      EXPECTED_VERSION: ${{ needs.build.outputs.version }}
+
     steps:
       - uses: actions/download-artifact@v4
         with:
@@ -224,8 +274,9 @@ jobs:
       - name: Confirm publishing files
         run: |
           ls -lh dist/
-          test -f dist/fluidmec-0.2.0-py3-none-any.whl
-          test -f dist/fluidmec-0.2.0.tar.gz
+
+          test -f "dist/fluidmec-${EXPECTED_VERSION}-py3-none-any.whl"
+          test -f "dist/fluidmec-${EXPECTED_VERSION}.tar.gz"
           test "$(find dist -type f | wc -l)" -eq 2
 
       - name: Publish to PyPI

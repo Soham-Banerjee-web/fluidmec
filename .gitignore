@@ -47,3 +47,7 @@ fix_imports.py
 
 # Generated scientific visualisations and simulation outputs
 outputs/
+/coverage.json
+/coverage_missing_source.txt
+/htmlcov/
+/.coverage
