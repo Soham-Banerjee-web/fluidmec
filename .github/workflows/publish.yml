@@ -31,8 +31,9 @@ jobs:
           python-version: "3.12"
 
       - name: Install dependencies
-        run: 
-          - run: python -m pip install -e ".[dev,visualization]"
+        run: |
+          python -m pip install -e ".[dev,visualization]"
+          python -m pip install build twine
           
 
       - name: Check dependencies
