@@ -829,8 +829,8 @@ def test_public_api():
         "fluidmec.visualization"
     )
 
-    assert len(module.__all__) == 14
-    assert len(set(module.__all__)) == 14
+    assert len(module.__all__) == 26
+    assert len(set(module.__all__)) == 26
 
     for name in module.__all__:
         assert callable(getattr(module, name))
