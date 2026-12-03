@@ -13,6 +13,20 @@ from fluidmec.hydrodynamics.distributed import (
     trapezoidal_weights,
     wave_current_member_force,
 )
+from fluidmec.hydrodynamics.moments import (
+    base_shear,
+    effective_lever_arm,
+    integrate_distributed_moment,
+    integrate_member_force_moment,
+    moment_force_contributions,
+    moment_of_force,
+    overturning_moment,
+    resultant_line_of_action,
+    torsional_moment,
+    transfer_moment,
+    vertical_resultant,
+    wave_current_member_force_moment,
+)
 from fluidmec.hydrodynamics.orientation import (
     axial_projection,
     flow_incidence_angle,
@@ -114,4 +128,16 @@ __all__ = [
     "submerged_member_length",
     "trapezoidal_weights",
     "wave_current_member_force",
+    "base_shear",
+    "effective_lever_arm",
+    "integrate_distributed_moment",
+    "integrate_member_force_moment",
+    "moment_force_contributions",
+    "moment_of_force",
+    "overturning_moment",
+    "resultant_line_of_action",
+    "torsional_moment",
+    "transfer_moment",
+    "vertical_resultant",
+    "wave_current_member_force_moment",
 ]

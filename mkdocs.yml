@@ -122,6 +122,7 @@ nav:
       - Hydrodynamic Coefficients: api/hydrodynamics/coefficients.md
       - Wave-Current Interaction: api/hydrodynamics/wave_current.md
       - Structural Member Orientation: api/hydrodynamics/orientation.md
+      - Base Shear and Overturning Moments: api/hydrodynamics/moments.md
   - Engineering Validation: validation.md
   - Development Roadmap: roadmap.md
   - Changelog: changelog.md
