@@ -1,12 +1,12 @@
 @'
-cff-version: 1.2.0
+cff-version: 0.2.0
 message: "If you use Fluidmec in your research, please cite this software."
 title: "Fluidmec: A Scientific Python Library for Fluid Mechanics"
 type: software
 authors:
   - family-names: Banerjee
     given-names: Soham
-version: 0.1.0
+version: 0.2.0
 license: MIT
 repository-code: "https://github.com/Soham-Banerjee-web/Fluidmec"
 abstract: >
