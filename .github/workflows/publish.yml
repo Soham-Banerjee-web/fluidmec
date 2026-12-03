@@ -1,3 +1,4 @@
+
 name: Publish Fluidmec
 
 on:
@@ -14,7 +15,6 @@ on:
 
 permissions:
   contents: read
-  id-token: write
 
 concurrency:
   group: fluidmec-publication
@@ -24,6 +24,10 @@ jobs:
   build:
     runs-on: ubuntu-latest
 
+    env:
+      MPLBACKEND: Agg
+      EXPECTED_VERSION: "0.2.0"
+
     steps:
       - uses: actions/checkout@v4
 
@@ -31,11 +35,32 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Verify source version
+        run: |
+          git log -1 --oneline
+          python - <<'PY'
+          import os
+          import tomllib
+
+          with open("pyproject.toml", "rb") as f:
+              version = tomllib.load(f)["project"]["version"]
+
+          expected = os.environ["EXPECTED_VERSION"]
+
+          print("Source version:", version)
+          print("Expected version:", expected)
+
+          if version != expected:
+              raise SystemExit(
+                  f"Version mismatch: {version} != {expected}"
+              )
+          PY
+
       - name: Install dependencies
         run: |
+          python -m pip install --upgrade pip
           python -m pip install -e ".[dev,visualization]"
           python -m pip install build twine
-          
 
       - name: Check dependencies
         run: python -m pip check
@@ -45,38 +70,106 @@ jobs:
           python -m pytest
           --disable-plugin-autoload
           -p pytest_cov.plugin
-          --cov=fluidmec.core
+          --cov=fluidmec
           --cov-report=term-missing
           --cov-fail-under=95
 
       - name: Engineering verification
         run: python scripts/verify_release.py
 
-      - name: Build package
-        run: python -m build
+      - name: Build fresh distributions
+        run: |
+          python -m build --outdir "$RUNNER_TEMP/fluidmec-release"
+
+      - name: Verify distribution version
+        run: |
+          python - <<'PY'
+          import os
+          import zipfile
+          from pathlib import Path
+          from email.parser import BytesParser
+
+          version = os.environ["EXPECTED_VERSION"]
+          directory = (
+              Path(os.environ["RUNNER_TEMP"])
+              / "fluidmec-release"
+          )
+
+          expected = {
+              f"fluidmec-{version}-py3-none-any.whl",
+              f"fluidmec-{version}.tar.gz",
+          }
+
+          actual = {
+              p.name for p in directory.iterdir()
+              if p.is_file()
+          }
+
+          print("Expected distributions:", expected)
+          print("Actual distributions:", actual)
+
+          if actual != expected:
+              raise SystemExit("Incorrect distribution files")
+
+          wheel = next(directory.glob("*.whl"))
+
+          with zipfile.ZipFile(wheel) as archive:
+              metadata_file = next(
+                  name for name in archive.namelist()
+                  if name.endswith(".dist-info/METADATA")
+              )
+
+              metadata = BytesParser().parsebytes(
+                  archive.read(metadata_file)
+              )
+
+          print("Wheel metadata version:", metadata["Version"])
+
+          if metadata["Version"] != version:
+              raise SystemExit("Incorrect wheel metadata version")
+
+          print("Distribution verification passed.")
+          PY
 
       - name: Validate package
-        run: python -m twine check --strict dist/*
+        run: |
+          python -m twine check --strict \
+            "$RUNNER_TEMP"/fluidmec-release/*
 
       - name: Verify wheel installation
         run: |
           python -m venv /tmp/wheel-test
-          /tmp/wheel-test/bin/python -m pip install dist/*.whl
+
+          /tmp/wheel-test/bin/python -m pip install \
+            "$RUNNER_TEMP"/fluidmec-release/*.whl
+
           /tmp/wheel-test/bin/python -m pip check
+
+          /tmp/wheel-test/bin/python -c \
+            "from importlib.metadata import version; assert version('fluidmec') == '0.2.0'"
+
           /tmp/wheel-test/bin/python scripts/verify_release.py
 
       - name: Verify source distribution
         run: |
           python -m venv /tmp/source-test
-          /tmp/source-test/bin/python -m pip install dist/*.tar.gz
+
+          /tmp/source-test/bin/python -m pip install \
+            "$RUNNER_TEMP"/fluidmec-release/*.tar.gz
+
           /tmp/source-test/bin/python -m pip check
+
+          /tmp/source-test/bin/python -c \
+            "from importlib.metadata import version; assert version('fluidmec') == '0.2.0'"
+
           /tmp/source-test/bin/python scripts/verify_release.py
 
       - name: Store distributions
         uses: actions/upload-artifact@v4
         with:
           name: fluidmec-distributions
-          path: dist/
+          path: ${{ runner.temp }}/fluidmec-release/
+          if-no-files-found: error
 
   testpypi:
     if: inputs.repository == 'testpypi'
@@ -96,9 +189,19 @@ jobs:
           name: fluidmec-distributions
           path: dist/
 
-      - uses: pypa/gh-action-pypi-publish@release/v1
+      - name: Confirm publishing files
+        run: |
+          ls -lh dist/
+          test -f dist/fluidmec-0.2.0-py3-none-any.whl
+          test -f dist/fluidmec-0.2.0.tar.gz
+          test "$(find dist -type f | wc -l)" -eq 2
+
+      - name: Publish to TestPyPI
+        uses: pypa/gh-action-pypi-publish@release/v1
         with:
           repository-url: https://test.pypi.org/legacy/
+          packages-dir: dist/
+          verbose: true
 
   pypi:
     if: inputs.repository == 'pypi'
@@ -118,4 +221,15 @@ jobs:
           name: fluidmec-distributions
           path: dist/
 
-      - uses: pypa/gh-action-pypi-publish@release/v1
+      - name: Confirm publishing files
+        run: |
+          ls -lh dist/
+          test -f dist/fluidmec-0.2.0-py3-none-any.whl
+          test -f dist/fluidmec-0.2.0.tar.gz
+          test "$(find dist -type f | wc -l)" -eq 2
+
+      - name: Publish to PyPI
+        uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          packages-dir: dist/
+          verbose: true
