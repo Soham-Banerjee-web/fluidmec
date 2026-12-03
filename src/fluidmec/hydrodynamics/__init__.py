@@ -1,3 +1,4 @@
+
 """Hydrodynamic loading calculations."""
 
 from .coefficients import (
@@ -20,22 +21,48 @@ from .morison import (
     morison_force_components,
     morison_force_per_unit_length,
 )
+from .wave_current import (
+    combined_acceleration,
+    combined_velocity,
+    current_velocity_ratio,
+    drag_amplification_factor,
+    flow_reversal_regime,
+    peak_absolute_velocity,
+    peak_wave_current_drag,
+    power_law_current_profile,
+    velocity_extrema,
+    wave_current_drag,
+    wave_current_force_components,
+    wave_current_force_from_period,
+)
 
 __all__ = [
     "added_mass_coefficient_from_inertia",
     "added_mass_per_unit_length",
+    "combined_acceleration",
+    "combined_velocity",
+    "current_velocity_ratio",
     "cylinder_flow_parameters",
     "diffraction_parameter",
     "displaced_mass_per_unit_length",
+    "drag_amplification_factor",
     "drag_force_per_unit_length",
     "drag_inertia_ratio",
     "equal_force_kc",
+    "flow_reversal_regime",
     "hydrodynamic_force_regime",
     "inertia_coefficient_from_added_mass",
     "inertia_force_per_unit_length",
     "morison_applicability",
     "morison_force_components",
     "morison_force_per_unit_length",
+    "peak_absolute_velocity",
+    "peak_wave_current_drag",
+    "power_law_current_profile",
     "relative_member_diameter",
     "relative_surface_roughness",
+    "velocity_extrema",
+    "wave_current_drag",
+    "wave_current_force_components",
+    "wave_current_force_from_period",
 ]
