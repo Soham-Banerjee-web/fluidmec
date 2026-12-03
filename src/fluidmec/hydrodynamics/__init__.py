@@ -41,6 +41,20 @@ from fluidmec.hydrodynamics.orientation import (
     vector_morison_force_components,
     vector_morison_force_per_unit_length,
 )
+from fluidmec.hydrodynamics.phase_loading import (
+    directional_load_envelope,
+    directional_wave_phase,
+    harmonic_load_resultant,
+    periodic_time_grid,
+    projected_wave_distance,
+    refine_periodic_peak,
+    sampled_peak,
+    simultaneous_load_sum,
+    spatial_phase_difference,
+    structure_load_history,
+    wave_direction_vector,
+    wave_phase_time_delay,
+)
 
 from .coefficients import (
     added_mass_coefficient_from_inertia,
@@ -140,4 +154,16 @@ __all__ = [
     "transfer_moment",
     "vertical_resultant",
     "wave_current_member_force_moment",
+    "directional_load_envelope",
+    "directional_wave_phase",
+    "harmonic_load_resultant",
+    "periodic_time_grid",
+    "projected_wave_distance",
+    "refine_periodic_peak",
+    "sampled_peak",
+    "simultaneous_load_sum",
+    "spatial_phase_difference",
+    "structure_load_history",
+    "wave_direction_vector",
+    "wave_phase_time_delay",
 ]

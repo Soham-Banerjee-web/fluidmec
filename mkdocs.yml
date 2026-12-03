@@ -123,6 +123,7 @@ nav:
       - Wave-Current Interaction: api/hydrodynamics/wave_current.md
       - Structural Member Orientation: api/hydrodynamics/orientation.md
       - Base Shear and Overturning Moments: api/hydrodynamics/moments.md
+      - Wave Phase and Time-Dependent Loading: api/hydrodynamics/phase_loading.md
   - Engineering Validation: validation.md
   - Development Roadmap: roadmap.md
   - Changelog: changelog.md
