@@ -1,4 +1,3 @@
-
 """Additional hydrodynamic edge-case coverage."""
 
 import numpy as np
@@ -6,7 +5,10 @@ import pytest
 
 from fluidmec.hydrodynamics import (
     directional_load_envelope,
+    distributed,
     harmonic_load_resultant,
+    integrate_distributed_load,
+    moment_of_force,
     periodic_time_grid,
     refine_periodic_peak,
     sampled_peak,
@@ -66,18 +68,14 @@ def test_start_requires_scalar(start):
     ],
 )
 def test_scalar_harmonic_load(amplitude, phase):
-    result_amplitude, result_phase = (
-        harmonic_load_resultant(amplitude, phase)
-    )
+    result_amplitude, result_phase = harmonic_load_resultant(amplitude, phase)
 
     assert result_amplitude == pytest.approx(amplitude)
     assert result_phase == pytest.approx(phase)
 
 
 def test_zero_scalar_harmonic_load():
-    amplitude, phase = harmonic_load_resultant(
-        0.0, 1.5
-    )
+    amplitude, phase = harmonic_load_resultant(0.0, 1.5)
 
     assert amplitude == 0.0
     assert phase == 0.0
@@ -102,13 +100,9 @@ def test_simultaneous_sum_out_of_bounds_axis(axis):
 def test_simultaneous_sum_negative_member_axis():
     histories = np.ones((4, 5, 3))
 
-    result = simultaneous_load_sum(
-        histories, axis=-3
-    )
+    result = simultaneous_load_sum(histories, axis=-3)
 
-    np.testing.assert_allclose(
-        result, np.full((5, 3), 4.0)
-    )
+    np.testing.assert_allclose(result, np.full((5, 3), 4.0))
 
 
 # Invalid structural time histories
@@ -225,9 +219,7 @@ def test_periodic_peak_nonzero_start():
         start=start,
     )
 
-    values = np.cos(
-        2 * np.pi * (time - start) / period
-    )
+    values = np.cos(2 * np.pi * (time - start) / period)
 
     result = refine_periodic_peak(
         values,
@@ -240,7 +232,6 @@ def test_periodic_peak_nonzero_start():
 
 
 def test_refinement_improves_physical_inertia_peak():
-    period = 8.0
     phase_offset = 0.3
 
     parameters = {
@@ -266,21 +257,9 @@ def test_refinement_improves_physical_inertia_peak():
         **parameters,
     )
 
-    assert (
-        refined["peaks"]["base_shear"][0]
-        > sampled["peaks"]["base_shear"][0]
-    )
+    assert refined["peaks"]["base_shear"][0] > sampled["peaks"]["base_shear"][0]
 
-    assert (
-        refined["peaks"]["overturning"][0]
-        > sampled["peaks"]["overturning"][0]
-    )
-
-from fluidmec.hydrodynamics import (
-    integrate_distributed_load,
-    moment_of_force,
-)
-from fluidmec.hydrodynamics import distributed
+    assert refined["peaks"]["overturning"][0] > sampled["peaks"]["overturning"][0]
 
 
 def test_distributed_scalar_validation():
@@ -312,6 +291,7 @@ def test_nonfinite_member_length(monkeypatch):
             time=[0.0, 1.0],
             **PARAMETERS,
         )
+
 
 @pytest.mark.parametrize(
     "weights",
@@ -384,11 +364,7 @@ def test_member_drag_coefficient_override(coefficient):
         points=16,
     )
 
-    expected = (
-        0.5 * 1025.0
-        * coefficient
-        * 4.0 * 2.0**2 * 40.0
-    )
+    expected = 0.5 * 1025.0 * coefficient * 4.0 * 2.0**2 * 40.0
 
     np.testing.assert_allclose(
         result["total"]["total_force"][:, 0],
