@@ -103,6 +103,41 @@ This project follows Semantic Versioning.
 - Wave particle kinematics API documentation.
 ### Added
 
+## [0.3.0] - 2026-12-03
+
+### Added
+
+- Morison equation for drag and inertia loading.
+- Hydrodynamic coefficients and flow regime assessment.
+- Combined wave-current interaction.
+- Three-dimensional member orientation and vector force calculations.
+- Distributed hydrodynamic loading with numerical quadrature.
+- Base shear, overturning moments and torsional moments.
+- Spatial wave phase and simultaneous structural loading.
+- Directional loading envelopes and peak-load refinement.
+- Parametric offshore jacket geometry and connectivity validation.
+- Advanced offshore hydrodynamic visualisation.
+- Spatial and temporal numerical convergence analysis.
+- Animated jacket loading and engineering dashboards.
+- Additional engineering examples and API documentation.
+
+### Improved
+
+- Public API expanded to 284 intended components.
+- Extended numerical verification and regression testing.
+- Improved headless rendering tests.
+- Expanded input validation and edge-case testing.
+
+### Verification
+
+- 6,383 passing tests.
+- 99.15% measured statement coverage.
+- No failed test assertions in the final reported regression run.
+
+### Limitations
+
+Hydrodynamic loading is based on linear wave theory and Morison-equation formulations for fixed structural members. Structural dynamics, diffraction, wake interaction, fatigue and experimental validation remain outside the current release scope.
+
 - Stable linear wave pressure response factors.
 - Pressure response calculation from wave period.
 - Hydrostatic pressure using upward-positive wave coordinates.
