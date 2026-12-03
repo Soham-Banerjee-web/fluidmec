@@ -1,6 +1,18 @@
 
 """Hydrodynamic loading calculations."""
 
+from fluidmec.hydrodynamics.distributed import (
+    gauss_legendre_weights,
+    integrate_distributed_load,
+    integrate_member_loading,
+    member_coordinates,
+    simpson_weights,
+    submerged_member_endpoints,
+    submerged_member_interval,
+    submerged_member_length,
+    trapezoidal_weights,
+    wave_current_member_force,
+)
 from fluidmec.hydrodynamics.orientation import (
     axial_projection,
     flow_incidence_angle,
@@ -92,4 +104,14 @@ __all__ = [
     "vector_inertia_force_per_unit_length",
     "vector_morison_force_components",
     "vector_morison_force_per_unit_length",
+    "gauss_legendre_weights",
+    "integrate_distributed_load",
+    "integrate_member_loading",
+    "member_coordinates",
+    "simpson_weights",
+    "submerged_member_endpoints",
+    "submerged_member_interval",
+    "submerged_member_length",
+    "trapezoidal_weights",
+    "wave_current_member_force",
 ]
