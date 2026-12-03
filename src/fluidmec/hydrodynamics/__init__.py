@@ -1,4 +1,3 @@
-
 """Hydrodynamic loading calculations."""
 
 from fluidmec.hydrodynamics.distributed import (
@@ -69,6 +68,19 @@ from .coefficients import (
     morison_applicability,
     relative_member_diameter,
     relative_surface_roughness,
+)
+from .jacket import (
+    generate_jacket,
+    generate_jacket_members,
+    generate_jacket_nodes,
+    jacket_connectivity,
+    jacket_is_connected,
+    jacket_level_nodes,
+    jacket_load_history,
+    jacket_member_counts,
+    jacket_member_lengths,
+    peak_group_contributions,
+    validate_jacket_members,
 )
 from .morison import (
     drag_force_per_unit_length,
@@ -166,4 +178,15 @@ __all__ = [
     "structure_load_history",
     "wave_direction_vector",
     "wave_phase_time_delay",
+    "generate_jacket",
+    "generate_jacket_members",
+    "generate_jacket_nodes",
+    "jacket_connectivity",
+    "jacket_is_connected",
+    "jacket_level_nodes",
+    "jacket_load_history",
+    "jacket_member_counts",
+    "jacket_member_lengths",
+    "peak_group_contributions",
+    "validate_jacket_members",
 ]
