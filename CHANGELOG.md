@@ -74,18 +74,19 @@ This project follows Semantic Versioning.
 - Added pressure-work energy flux validation.
 - Added high-resolution wave energy resource visualisation.
 - Added wave energy and power API documentation.
-- Added relative wave height and Ursell number calculations.
-- Added Miche limiting wave steepness and height.
-- Added configurable depth-limited breaking criteria.
-- Added combined breaking-limit screening.
-- Added breaking utilisation and status classification.
-- Added configurable candidate wave theory recommendations.
-- Added structured wave applicability assessment reports.
-- Added stable shallow-water breaking-limit evaluation.
-- Added logarithmic Ursell number evaluation.
-- Added dimensionless scale-invariance validation.
-- Added high-resolution wave applicability diagrams.
-- Added scientific applicability and limitations documentation.
+- Added the reusable fluidmec.visualization namespace.
+- Added immutable regular-wave configuration objects.
+- Added cached wave dispersion and derived properties.
+- Added numerical velocity, acceleration and pressure fields.
+- Added first-order particle orbital calculations.
+- Added directional three-dimensional wave surfaces.
+- Added dispersive wave group visualisation.
+- Added reusable scientific plotting functions.
+- Added particle orbital GIF animation support.
+- Added lazy optional Matplotlib dependencies.
+- Added high-resolution scientific dashboards.
+- Added numerical and rendering validation tests.
+- Added scientific visualisation API documentation.
 ### Added
 
 - First-order horizontal and vertical wave particle velocities.

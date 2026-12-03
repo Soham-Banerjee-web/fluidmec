@@ -58,7 +58,8 @@ dev = [
 ]
 
 visualization = [
-    "matplotlib>=3.7"
+    "matplotlib>=3.7",
+    "pillow>=9.3",
 ]
 
 numerics = [
@@ -75,6 +76,7 @@ docs = [
     "mkdocstrings[python]>=0.26",
     "pymdown-extensions>=10.0"
 ]
+
 
 [project.urls]
 Homepage = "https://soham-banerjee-web.github.io/fluidmec/"

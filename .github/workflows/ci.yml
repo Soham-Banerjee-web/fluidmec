@@ -55,3 +55,5 @@ jobs:
 
       - name: Code quality
         run: python -m ruff check src tests
+env:
+  MPLBACKEND: Agg
