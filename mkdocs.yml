@@ -117,6 +117,7 @@ nav:
       - Wave Theory Applicability: api/waves/applicability.md
   - Scientific Visualisation:
       - Wave Visualisation: api/visualization/waves.md
+  - Scientific Assumptions: scientific-assumptions.md
   - Engineering Validation: validation.md
   - Development Roadmap: roadmap.md
   - Changelog: changelog.md
