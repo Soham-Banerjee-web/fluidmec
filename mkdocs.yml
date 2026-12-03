@@ -121,6 +121,7 @@ nav:
       - Morison's Equation: api/hydrodynamics/morison.md
       - Hydrodynamic Coefficients: api/hydrodynamics/coefficients.md
       - Wave-Current Interaction: api/hydrodynamics/wave_current.md
+      - Structural Member Orientation: api/hydrodynamics/orientation.md
   - Engineering Validation: validation.md
   - Development Roadmap: roadmap.md
   - Changelog: changelog.md

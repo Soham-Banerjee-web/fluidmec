@@ -1,6 +1,21 @@
 
 """Hydrodynamic loading calculations."""
 
+from fluidmec.hydrodynamics.orientation import (
+    axial_projection,
+    flow_incidence_angle,
+    member_length,
+    member_unit_vector,
+    member_vector,
+    normal_projection,
+    normal_projection_matrix,
+    unit_vector_from_angles,
+    vector_drag_force_per_unit_length,
+    vector_inertia_force_per_unit_length,
+    vector_morison_force_components,
+    vector_morison_force_per_unit_length,
+)
+
 from .coefficients import (
     added_mass_coefficient_from_inertia,
     added_mass_per_unit_length,
@@ -65,4 +80,16 @@ __all__ = [
     "wave_current_drag",
     "wave_current_force_components",
     "wave_current_force_from_period",
+    "axial_projection",
+    "flow_incidence_angle",
+    "member_length",
+    "member_unit_vector",
+    "member_vector",
+    "normal_projection",
+    "normal_projection_matrix",
+    "unit_vector_from_angles",
+    "vector_drag_force_per_unit_length",
+    "vector_inertia_force_per_unit_length",
+    "vector_morison_force_components",
+    "vector_morison_force_per_unit_length",
 ]
