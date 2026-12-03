@@ -4,11 +4,11 @@
 
 [![PyPI](https://img.shields.io/pypi/v/fluidmec?color=blue)](https://pypi.org/project/fluidmec/)
 [![Python](https://img.shields.io/pypi/pyversions/fluidmec)](https://pypi.org/project/fluidmec/)
-[![License](https://img.shields.io/github/license/Soham-Banerjee-web/Fluidmec)](https://github.com/Soham-Banerjee-web/Fluidmec/blob/main/LICENSE)
+[![License](https://img.shields.io/github/license/Soham-Banerjee-web/fluidmec)](https://github.com/Soham-Banerjee-web/fluidmec/blob/main/LICENSE)
 [![Documentation](https://img.shields.io/badge/docs-online-blue)](https://soham-banerjee-web.github.io/fluidmec/)
 [![Development status](https://img.shields.io/badge/status-early%20development-orange)](https://pypi.org/project/fluidmec/)
 
-[Documentation](https://soham-banerjee-web.github.io/fluidmec/) · [PyPI](https://pypi.org/project/fluidmec/) · [Source code](https://github.com/Soham-Banerjee-web/Fluidmec) · [Report an issue](https://github.com/Soham-Banerjee-web/Fluidmec/issues)
+[Documentation](https://soham-banerjee-web.github.io/fluidmec/) · [PyPI](https://pypi.org/project/fluidmec/) · [Source code](https://github.com/Soham-Banerjee-web/fluidmec) · [Report an issue](https://github.com/Soham-Banerjee-web/fluidmec/issues)
 
 ## Overview
 
@@ -16,7 +16,7 @@ Fluidmec is an open-source Python library designed to make fundamental fluid mec
 
 The project is intended for students, researchers and engineers working in hydraulics, coastal and offshore engineering, hydrodynamics and scientific computing. Its long-term goal is to extend these foundations towards numerical modelling and computational fluid dynamics (CFD).
 
-> **Development status:** Version 0.1.0 focuses on core fluid mechanics and hydraulics. Full CFD solvers, wave mechanics and machine-learning models are planned capabilities, not features of this release.
+> **Development status:** Version 0.3.0 extends core fluid mechanics and linear wave theory to offshore hydrodynamic loading, parametric jacket modelling and engineering visualisation. The release is prepared for publication; full CFD solvers and machine-learning models remain planned capabilities.
 
 ## Installation
 
@@ -26,10 +26,16 @@ Install the latest published version from PyPI:
 python -m pip install fluidmec
 ```
 
-For reproducible environments, pin the version:
+Once v0.3.0 is published, pin the version for reproducible environments:
 
 ```bash
-python -m pip install fluidmec==0.1.0
+python -m pip install fluidmec==0.3.0
+```
+
+Install optional plotting and animation dependencies:
+
+```bash
+python -m pip install "fluidmec[visualization]"
 ```
 
 Verify your installation:
@@ -75,6 +81,20 @@ Gauge pressure: 98100 Pa
 | `core.continuity` | Mass and volume flow rates, cross-sectional geometry, continuity and Venturi discharge |
 | `core.pipe_flow` | Darcy friction factors, Colebrook–White iteration, Haaland and Swamee–Jain approximations, head loss and pump power |
 | `core.open_channel` | Channel geometry, Manning and Chézy equations, normal and critical depth, hydraulic jumps and flow classification |
+
+### Wave mechanics and offshore hydrodynamics
+
+| Module | Available calculations |
+|---|---|
+| `waves.parameters`, `waves.dispersion` | Wave parameters, finite-depth dispersion, wavelength and wavenumber |
+| `waves.velocity`, `waves.airy`, `waves.kinematics` | Phase and group velocity, linear wave fields, particle velocities and accelerations |
+| `waves.pressure`, `waves.energy`, `waves.applicability` | Wave pressure, energy transport and linear-theory applicability checks |
+| `hydrodynamics.morison`, `hydrodynamics.coefficients` | Drag and inertia loads, flow-regime parameters and coefficient relationships |
+| `hydrodynamics.wave_current`, `hydrodynamics.orientation` | Combined wave-current loading and three-dimensional normal-flow projections |
+| `hydrodynamics.distributed`, `hydrodynamics.moments` | Distributed loads, numerical quadrature, base shear, overturning and torsion |
+| `hydrodynamics.phase_loading` | Spatial phase differences, simultaneous load histories, peak refinement and directional envelopes |
+| `hydrodynamics.jacket` | Parametric jacket geometry, connectivity and member-group loading |
+| `visualization` | Wave fields, particle orbits, jacket geometry, force vectors, load histories, convergence plots, dashboards and animations |
 
 ## Engineering examples
 
@@ -134,20 +154,78 @@ print(f"Centre of pressure: {depth:.2f} m below the surface")
 
 The gate is vertical, with its upper edge at the free surface.
 
+### Morison loading on a fixed circular member
+
+```python
+from fluidmec.hydrodynamics import morison_force_components
+
+loads = morison_force_components(
+    velocity=2.0,
+    acceleration=0.5,
+    diameter=4.0,
+    drag_coefficient=1.0,
+    inertia_coefficient=2.0,
+    density=1025.0,
+)
+print(loads)  # Drag, inertia and total force per unit length (N/m)
+```
+
+The velocity and acceleration are normal to the member axis. The formulation assumes a fixed slender circular member with prescribed coefficients.
+
+### Offshore jacket loading and visualisation
+
+```python
+import numpy as np
+from fluidmec.hydrodynamics import generate_jacket, jacket_load_history
+from fluidmec.visualization import plot_hydrodynamic_dashboard
+
+jacket = generate_jacket(
+    depth=40.0,
+    base_width=30.0,
+    base_length=30.0,
+    bays=2,
+    column_diameter=4.0,
+    horizontal_diameter=1.5,
+    brace_diameter=2.0,
+)
+
+result = jacket_load_history(
+    jacket,
+    time=np.linspace(0, 8, 128, endpoint=False),
+    wave_height=2.0,
+    period=8.0,
+    current_velocity=1.0,
+    wave_direction=30.0,
+    points=16,
+)
+
+print(f"Peak sampled base shear: {np.max(result['base_shear']) / 1e6:.3f} MN")
+print(f"Peak sampled overturning: {np.max(result['overturning']) / 1e6:.3f} MN m")
+fig, axes = plot_hydrodynamic_dashboard(jacket, result)
+fig.savefig("jacket_dashboard.png", dpi=200)
+```
+
+This is an illustrative hydrodynamic load calculation, not a structural design assessment. Refine spatial and temporal resolution for engineering applications.
+
 ## Mathematical foundations
 
 Selected governing relationships implemented in Fluidmec:
 
 | Relationship | Equation | Scope |
 |---|---|---|
-| Reynolds number | $Re=\frac{|U|L}{\nu}$ | Inertial-to-viscous force ratio |
-| Froude number | $Fr=\frac{|U|}{\sqrt{gL}}$ | Inertial-to-gravitational effects |
+| Reynolds number | $Re=\frac{\lvert U\rvertL}{\nu}$ | Inertial-to-viscous force ratio |
+| Froude number | $Fr=\frac{\lvert U\rvert}{\sqrt{gL}}$ | Inertial-to-gravitational effects |
 | Hydrostatic gauge pressure | $p=\rho gh$ | Constant-density static fluid |
 | Bernoulli equation | $\frac{p}{\rho g}+\frac{U^2}{2g}+z=\mathrm{constant}$ | Steady, incompressible, inviscid flow along a streamline |
 | Mass flow rate | $\dot m=\rho UA$ | Uniform or representative section velocity and density |
 | Darcy–Weisbach loss | $h_f=f\frac{L}{D}\frac{U^2}{2g}$ | Distributed pipe friction |
 | Manning equation | $Q=\frac{1}{n}AR_h^{2/3}S^{1/2}$ | Steady uniform open-channel flow in SI units |
 | Critical depth | $y_c=\left(\frac{q^2}{g}\right)^{1/3}$ | Rectangular channel, conventional energy coefficient of unity |
+
+| Linear wave dispersion | $\omega^2=gk\tanh(kh)$ | Small-amplitude waves in still water |
+| Morison drag | $f_D=\frac12\rho C_D D u_n\lvert u_n\rvert$ | Fixed slender circular member; normal flow |
+| Morison inertia | $f_I=\rho C_M\frac{\pi D^2}{4}a_n$ | Prescribed normal fluid acceleration |
+| Distributed moment | $\mathbf M=\int(\mathbf r-\mathbf r_0)\times\mathbf f\,ds$ | Moment about a specified reference point |
 
 Consult the [API documentation](https://soham-banerjee-web.github.io/fluidmec/) for function-specific assumptions, input constraints and numerical limitations.
 
@@ -167,10 +245,35 @@ Fluidmec uses SI units unless explicitly documented otherwise. Temperatures in t
 | Mass flow rate | kg/s |
 | Force | N |
 | Power | W |
+| Force per unit length | N/m |
+| Moment | N·m |
+| Wave period | s |
+| Wavenumber | rad/m |
 
 Many direct calculations accept NumPy arrays and support broadcasting. Some iterative solvers require scalar inputs. Inputs must be dimensionally consistent; automatic unit conversion is not assumed.
 
+## Modelling assumptions and limitations
+
+Linear wave theory uses the still-water level as the vertical origin and the seabed at negative water depth. Directional wave angles are measured in degrees from positive x towards positive y; wave phase is in radians. Combined wave-current loading superposes a prescribed steady current on linear wave kinematics, without Doppler correction or current-induced changes to dispersion. Member loads use normal velocity and acceleration, and structural resultants are formed by simultaneous signed vector summation before calculating magnitudes.
+
+The current release does not model structural dynamics, diffraction, wake shielding, fatigue, instantaneous wetting and drying, or full CFD. Hydrodynamic coefficients must be selected for the applicable physical regime. Results require independent engineering assessment.
+
 ## Verification and software quality
+
+### v0.3.0 release-candidate metrics
+
+| Metric | Value |
+|---|---:|
+| Core public API components | 82 |
+| Wave mechanics public API components | 91 |
+| Hydrodynamics public API components | 85 |
+| Visualisation public API components | 26 |
+| Intended total public API components | 284 |
+| Passing tests in reported local regression | 6,383 |
+| Measured statement coverage | 99.15% |
+| Minimum release coverage threshold | 95% |
+
+These test metrics describe a reported local regression run, not a guarantee of identical results on every platform. API counts describe the intended release scope.
 
 The development approach emphasises:
 
@@ -198,9 +301,11 @@ The [Fluidmec documentation](https://soham-banerjee-web.github.io/fluidmec/) pro
 
 ## Development setup
 
+Python 3.10 or later is required. NumPy is a core dependency; Matplotlib and Pillow are optional visualisation dependencies and are needed for the complete rendering test suite.
+
 ```bash
-git clone https://github.com/Soham-Banerjee-web/Fluidmec.git
-cd Fluidmec
+git clone https://github.com/Soham-Banerjee-web/fluidmec.git
+cd fluidmec
 python -m venv .venv
 ```
 
@@ -219,7 +324,7 @@ source .venv/bin/activate
 Install development dependencies and run checks:
 
 ```bash
-python -m pip install -e ".[dev]"
+python -m pip install -e ".[dev,visualization,docs]"
 python -m pytest --disable-plugin-autoload -q
 python scripts/verify_release.py
 python -m ruff check src tests
@@ -228,7 +333,7 @@ python -m ruff check src tests
 Coverage and documentation:
 
 ```bash
-python -m pytest --disable-plugin-autoload -p pytest_cov.plugin --cov=fluidmec.core --cov-report=term-missing
+python -m pytest --disable-plugin-autoload -p pytest_cov.plugin --cov=fluidmec --cov-report=term-missing --cov-fail-under=95
 python -m pip install -e ".[docs]"
 python -m mkdocs build --strict
 python -m mkdocs serve
@@ -239,8 +344,8 @@ python -m mkdocs serve
 | Version | Planned scope | Status |
 |---|---|---|
 | 0.1.0 | Core fluid mechanics and hydraulics | Released |
-| 0.2.0 | Linear wave theory, dispersion and wave kinematics | Next milestone |
-| 0.3.0 | Hydrodynamic loading and Morison-type formulations | Planned |
+| 0.2.0 | Linear wave theory, dispersion and wave kinematics | Released |
+| 0.3.0 | Offshore hydrodynamics, jacket loading and advanced visualisation | Release prepared |
 | 0.4.0 | Sediment transport and settling | Planned |
 | 0.5.0 | Buoyancy-driven and stratified flows | Planned |
 | 0.6.0 | Numerical methods | Planned |
@@ -255,7 +360,7 @@ Future version numbers and scope are provisional.
 
 Contributions from engineers, researchers and software developers are welcome. Proposed engineering functions should include governing equations, physical assumptions, units, applicable regimes, references and reproducible tests.
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for development guidelines. Report bugs and feature requests through [GitHub Issues](https://github.com/Soham-Banerjee-web/Fluidmec/issues).
+See [CONTRIBUTING.md](CONTRIBUTING.md) for development guidelines. Report bugs and feature requests through [GitHub Issues](https://github.com/Soham-Banerjee-web/fluidmec/issues).
 
 ## Citation
 
@@ -266,8 +371,8 @@ If Fluidmec supports your research, please cite the software and specify the ver
   author  = {Banerjee, Soham},
   title   = {Fluidmec: A Scientific Python Library for Fluid Mechanics},
   year    = {2026},
-  version = {0.1.0},
-  url     = {https://github.com/Soham-Banerjee-web/Fluidmec}
+  version = {0.3.0},
+  url     = {https://github.com/Soham-Banerjee-web/fluidmec}
 }
 ```
 
@@ -278,6 +383,9 @@ The following standard texts provide background for the engineering concepts add
 - White, F. M. — *Fluid Mechanics*.
 - Chow, V. T. — *Open-Channel Hydraulics*.
 - Colebrook, C. F. (1939) — *Turbulent Flow in Pipes, with Particular Reference to the Transition Region Between the Smooth and Rough Pipe Laws*.
+
+- Dean, R. G. and Dalrymple, R. A. — *Water Wave Mechanics for Engineers and Scientists*.
+- Morison, J. R. et al. (1950) — *The Force Exerted by Surface Waves on Piles*.
 
 These are suggested background references, not a complete function-by-function provenance record.
 
