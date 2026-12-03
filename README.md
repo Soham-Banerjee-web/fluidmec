@@ -2,8 +2,8 @@
 
 **Scientific Python tools for fluid mechanics and computational engineering.**
 
-[![PyPI](https://img.shields.io/pypi/v/fluidmec?color=blue)](https://pypi.org/project/fluidmec/)
-[![Python](https://img.shields.io/pypi/pyversions/fluidmec)](https://pypi.org/project/fluidmec/)
+[![PyPI](https://img.shields.io/pypi/v/fluidmec?color=blue&cacheSeconds=300)](https://pypi.org/project/fluidmec/)
+[![Python](https://img.shields.io/badge/Python-3.10%2B-blue)](https://pypi.org/project/fluidmec/)
 [![License](https://img.shields.io/github/license/Soham-Banerjee-web/fluidmec)](https://github.com/Soham-Banerjee-web/fluidmec/blob/main/LICENSE)
 [![Documentation](https://img.shields.io/badge/docs-online-blue)](https://soham-banerjee-web.github.io/fluidmec/)
 [![Development status](https://img.shields.io/badge/status-early%20development-orange)](https://pypi.org/project/fluidmec/)
