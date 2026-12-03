@@ -114,6 +114,7 @@ nav:
       - Wave Particle Kinematics: api/waves/kinematics.md
       - Wave-Induced Dynamic Pressure: api/waves/pressure.md
       - Wave Energy and Power: api/waves/energy.md
+      - Wave Theory Applicability: api/waves/applicability.md
   - Engineering Validation: validation.md
   - Development Roadmap: roadmap.md
   - Changelog: changelog.md

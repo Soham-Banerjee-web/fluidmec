@@ -74,6 +74,18 @@ This project follows Semantic Versioning.
 - Added pressure-work energy flux validation.
 - Added high-resolution wave energy resource visualisation.
 - Added wave energy and power API documentation.
+- Added relative wave height and Ursell number calculations.
+- Added Miche limiting wave steepness and height.
+- Added configurable depth-limited breaking criteria.
+- Added combined breaking-limit screening.
+- Added breaking utilisation and status classification.
+- Added configurable candidate wave theory recommendations.
+- Added structured wave applicability assessment reports.
+- Added stable shallow-water breaking-limit evaluation.
+- Added logarithmic Ursell number evaluation.
+- Added dimensionless scale-invariance validation.
+- Added high-resolution wave applicability diagrams.
+- Added scientific applicability and limitations documentation.
 ### Added
 
 - First-order horizontal and vertical wave particle velocities.
