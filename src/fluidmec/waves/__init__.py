@@ -12,6 +12,20 @@ from .airy import (
     velocity_potential_from_period,
     wave_phase,
 )
+from .applicability import (
+    assess_wave_applicability,
+    breaking_status,
+    breaking_utilisation,
+    combined_breaking_height,
+    depth_breaking_utilisation,
+    depth_limited_breaking_height,
+    miche_breaking_height,
+    miche_breaking_steepness,
+    miche_breaking_utilisation,
+    recommend_wave_theory,
+    relative_wave_height,
+    ursell_number,
+)
 from .dispersion import (
     deep_water_wave_number,
     deep_water_wavelength,
@@ -174,4 +188,16 @@ __all__ = [
     "wave_potential_energy",
     "wave_power_from_period",
     "wave_power_from_wave_number",
+    "assess_wave_applicability",
+    "breaking_status",
+    "breaking_utilisation",
+    "combined_breaking_height",
+    "depth_breaking_utilisation",
+    "depth_limited_breaking_height",
+    "miche_breaking_height",
+    "miche_breaking_steepness",
+    "miche_breaking_utilisation",
+    "recommend_wave_theory",
+    "relative_wave_height",
+    "ursell_number",
 ]
