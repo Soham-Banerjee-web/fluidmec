@@ -117,6 +117,9 @@ nav:
       - Wave Theory Applicability: api/waves/applicability.md
   - Scientific Visualisation:
       - Wave Visualisation: api/visualization/waves.md
+  - Hydrodynamic Loading:
+      - Morison's Equation: api/hydrodynamics/morison.md
+      - Hydrodynamic Coefficients: api/hydrodynamics/coefficients.md
   - Engineering Validation: validation.md
   - Development Roadmap: roadmap.md
   - Changelog: changelog.md
