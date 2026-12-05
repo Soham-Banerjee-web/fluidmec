@@ -125,6 +125,9 @@ nav:
       - Structural Member Orientation: api/hydrodynamics/orientation.md
       - Base Shear and Overturning Moments: api/hydrodynamics/moments.md
       - Wave Phase and Time-Dependent Loading: api/hydrodynamics/phase_loading.md
+  - Sediment Transport:
+    - Particle Properties and Settling: api/sediment/settling.md
+    - Particle Drag and Numerical Solvers: api/sediment/drag.md
   - Engineering Validation: validation.md
   - Development Roadmap: roadmap.md
   - Changelog: changelog.md
