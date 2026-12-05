@@ -1,5 +1,19 @@
 """Sediment transport and particle settling mechanics."""
 
+from fluidmec.sediment.bedload import (
+    bedload_mass_rate,
+    bedload_transport_analysis,
+    bedload_transport_parameter,
+    bulk_sediment_volume,
+    cumulative_bedload_mass,
+    cumulative_bedload_volume,
+    dimensionless_bedload_rate,
+    meyer_peter_muller_transport,
+    total_bedload_discharge,
+    total_bedload_mass_discharge,
+    volumetric_bedload_rate,
+    wong_parker_transport,
+)
 from fluidmec.sediment.drag import (
     particle_archimedes_number,
     particle_drag_force,
@@ -80,4 +94,16 @@ __all__ = [
     "excess_bed_shear_stress",
     "sediment_motion_status",
     "incipient_motion_analysis",
+    "bedload_transport_parameter",
+    "meyer_peter_muller_transport",
+    "wong_parker_transport",
+    "volumetric_bedload_rate",
+    "dimensionless_bedload_rate",
+    "bedload_mass_rate",
+    "total_bedload_discharge",
+    "total_bedload_mass_discharge",
+    "cumulative_bedload_volume",
+    "cumulative_bedload_mass",
+    "bulk_sediment_volume",
+    "bedload_transport_analysis",
 ]
