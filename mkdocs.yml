@@ -90,6 +90,7 @@ extra:
       link: https://pypi.org/project/fluidmec/
 
 nav:
+  - Scientific Verification: scientific-verification.md
   - Home: index.md
   - Getting Started:
       - Installation: installation.md

@@ -1,5 +1,41 @@
 # Changelog
 
+## [0.4.0] - 2026-12-05
+
+### Added
+
+- Comprehensive sediment transport package.
+- Particle properties and analytical settling velocity models.
+- Particle drag correlations and iterative terminal velocity solvers.
+- Shields parameter and incipient sediment motion analysis.
+- Meyer-Peter-Muller and Wong-Parker bedload transport.
+- Suspended sediment transport and turbulent diffusion.
+- Analytical Rouse concentration profiles and inventories.
+- Cohesive erosion and deposition models.
+- Conservative finite-bed sediment exchange.
+- One-dimensional finite-volume Exner morphodynamics.
+- Sediment regime maps and scientific plotting functions.
+- Three-dimensional morphodynamic space-time surfaces.
+- Sediment dashboards and bed evolution animations.
+- Scientific benchmark and numerical verification scripts.
+- Public API inventory and release audit.
+
+### Validation
+
+- Analytical sediment transport benchmarks.
+- Numerical force-balance verification.
+- Sediment mass conservation.
+- Morphodynamic CFL stability and convergence.
+- Automated rendering and plotted-data consistency tests.
+- Extended regression testing and documentation.
+
+### Scientific scope
+
+- Sediment transport correlations retain their model assumptions.
+- Morphodynamics uses a simplified one-dimensional transport closure.
+- Experimental and field validation remain separate from
+  mathematical implementation verification.
+
 All notable changes to Fluidmec will be documented in this file.
 
 This project follows Semantic Versioning.

@@ -2,7 +2,7 @@
 
 **Scientific Python tools for fluid mechanics and computational engineering.**
 
-[![PyPI](https://img.shields.io/pypi/v/fluidmec?color=blue&cacheSeconds=300)](https://pypi.org/project/fluidmec/)
+[![PyPI](https://img.shields.io/pypi/v/fluidmec)](https://pypi.org/project/fluidmec/)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-blue)](https://pypi.org/project/fluidmec/)
 [![License](https://img.shields.io/github/license/Soham-Banerjee-web/fluidmec)](https://github.com/Soham-Banerjee-web/fluidmec/blob/main/LICENSE)
 [![Documentation](https://img.shields.io/badge/docs-online-blue)](https://soham-banerjee-web.github.io/fluidmec/)
@@ -355,6 +355,138 @@ python -m mkdocs serve
 | 1.0.0 | Stable scientific API | Long-term goal |
 
 Future version numbers and scope are provisional.
+
+<!-- sediment-v040-start -->
+
+## Sediment Transport and Morphodynamics
+
+Fluidmec v0.4.0 introduces a comprehensive sediment
+transport and morphodynamics package for coastal,
+offshore, hydraulic and environmental engineering.
+
+### Sediment capabilities
+
+| Category | Capabilities |
+|---|---|
+| Particle properties | Geometry, density and dimensionless parameters |
+| Settling velocity | Stokes, Newton and Ferguson-Church models |
+| Particle drag | Drag correlations and iterative force-balance solvers |
+| Incipient motion | Shields parameter and critical shear stress |
+| Bedload transport | Meyer-Peter-Muller and Wong-Parker models |
+| Suspended transport | Rouse number, turbulent diffusion and sediment discharge |
+| Concentration profiles | Analytical Rouse profiles and sediment inventories |
+| Sediment exchange | Cohesive erosion, deposition and conservative exchange |
+| Morphodynamics | Conservative one-dimensional Exner finite-volume solver |
+| Visualisation | Scientific plots, regime maps, dashboards and animations |
+
+### Installation
+
+```bash
+pip install fluidmec
+```
+
+For scientific plotting and animations:
+
+```bash
+pip install "fluidmec[visualization]"
+```
+
+### Particle settling example
+
+```python
+from fluidmec.sediment import (
+    ferguson_church_settling_velocity,
+)
+
+ws = ferguson_church_settling_velocity(
+    diameter=0.0005,
+    particle_density=2650,
+    fluid_density=1000,
+    kinematic_viscosity=1e-6,
+)
+
+print(f"Settling velocity: {ws:.6f} m/s")
+```
+
+### Rouse concentration profile
+
+```python
+import numpy as np
+
+from fluidmec.sediment import rouse_concentration
+
+z = np.linspace(0.25, 5, 301)
+
+concentration = rouse_concentration(
+    z,
+    5,
+    0.25,
+    0.001,
+    1,
+)
+```
+
+### Morphodynamic simulation
+
+```python
+import numpy as np
+
+from fluidmec.sediment import solve_exner_1d
+
+x = np.arange(100) + 0.5
+
+initial = 0.2 * np.sin(2 * np.pi * x / 100)
+
+result = solve_exner_1d(
+    initial,
+    1,
+    0.4,
+    0.012,
+    1000,
+    100,
+)
+```
+
+### Scientific visualisation
+
+```python
+from fluidmec.visualization import (
+    plot_morphodynamic_surface,
+)
+
+fig, ax = plot_morphodynamic_surface(x, result)
+
+fig.savefig("morphodynamics.png", dpi=300)
+```
+
+### Public API architecture
+
+| Namespace | Public components |
+|---|---:|
+| Core fluid mechanics | 82 |
+| Wave mechanics | 91 |
+| Hydrodynamic loading | 85 |
+| Scientific visualisation | 38 |
+| Sediment transport | 94 |
+| Total | 390 |
+
+### Scientific verification
+
+The sediment package includes analytical benchmarks,
+force-balance checks, conservation tests, numerical
+stability verification and grid-convergence studies.
+
+These checks establish implementation correctness
+for the tested mathematical models and assumptions.
+They do not replace independent experimental or
+field validation.
+
+The current morphodynamic solver represents
+one-dimensional bed evolution with a simplified
+transport closure. Fluidmec is not currently a
+general-purpose Navier-Stokes CFD solver.
+
+<!-- sediment-v040-end -->
 
 ## Contributing
 
