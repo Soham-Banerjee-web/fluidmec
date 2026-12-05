@@ -1,5 +1,5 @@
-from pathlib import Path
 import shutil
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
@@ -459,7 +459,7 @@ python scripts/verify_release.py
 ## Coverage
 
 ```bash
-python -m pytest --disable-plugin-autoload -p pytest_cov.plugin --cov=fluidmec.core --cov-report=term-missing
+python -m pytest --disable-plugin-autoload -p pytest_cov.plugin --cov=fluidmec.core
 ```
 
 !!! note
