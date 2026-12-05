@@ -236,7 +236,7 @@ def test_invalid_model():
 
 
 def test_public_api():
-    assert len(sediment.__all__) == 58
-    assert len(set(sediment.__all__)) == 58
+    assert len(sediment.__all__) == 70
+    assert len(set(sediment.__all__)) == 70
 
     assert all(hasattr(sediment, name) for name in sediment.__all__)

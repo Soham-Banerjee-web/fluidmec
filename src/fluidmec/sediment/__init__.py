@@ -33,6 +33,20 @@ from fluidmec.sediment.properties import (
     submerged_particle_weight,
     submerged_relative_density,
 )
+from fluidmec.sediment.rouse import (
+    multiclass_rouse_concentration,
+    rouse_concentration,
+    rouse_concentration_gradient,
+    rouse_concentration_ratio,
+    rouse_depth_averaged_concentration,
+    rouse_elevation_grid,
+    rouse_mass_concentration,
+    rouse_mass_inventory,
+    rouse_reference_concentration,
+    rouse_sediment_inventory,
+    rouse_suspended_discharge,
+    rouse_transport_velocity,
+)
 from fluidmec.sediment.settling import (
     ferguson_church_settling_velocity,
     newton_settling_velocity,
@@ -132,4 +146,16 @@ __all__ = [
     "equilibrium_concentration_gradient",
     "suspended_sediment_discharge",
     "total_sediment_transport_rate",
+    "rouse_concentration_ratio",
+    "rouse_concentration",
+    "rouse_mass_concentration",
+    "rouse_reference_concentration",
+    "rouse_concentration_gradient",
+    "rouse_elevation_grid",
+    "rouse_sediment_inventory",
+    "rouse_mass_inventory",
+    "rouse_depth_averaged_concentration",
+    "rouse_suspended_discharge",
+    "rouse_transport_velocity",
+    "multiclass_rouse_concentration",
 ]

@@ -131,6 +131,7 @@ nav:
     - Shields Parameter and Incipient Motion: api/sediment/shields.md
     - Bedload Sediment Transport: api/sediment/bedload.md
     - Suspended Sediment Transport: api/sediment/suspended.md
+    - Rouse Concentration Profiles: api/sediment/rouse.md
   - Engineering Validation: validation.md
   - Development Roadmap: roadmap.md
   - Changelog: changelog.md
