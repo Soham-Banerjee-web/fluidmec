@@ -101,6 +101,21 @@ from fluidmec.sediment.suspended import (
     volumetric_sediment_concentration,
 )
 
+from .morphodynamics import (
+    bed_sediment_inventory,
+    bed_solid_fraction,
+    bed_thickness_from_inventory,
+    bedload_flux_divergence,
+    dry_bed_density,
+    exner_bed_change_rate,
+    exner_euler_step,
+    morphodynamic_cfl,
+    morphodynamic_time_step,
+    morphodynamic_wave_speed,
+    solve_exner_1d,
+    upwind_bedload_flux,
+)
+
 __all__ = [
     "relative_density",
     "submerged_relative_density",
@@ -184,4 +199,16 @@ __all__ = [
     "analytical_exchange_concentration",
     "explicit_exchange_step",
     "simulate_sediment_exchange",
+    "bed_solid_fraction",
+    "dry_bed_density",
+    "bed_sediment_inventory",
+    "bed_thickness_from_inventory",
+    "bedload_flux_divergence",
+    "exner_bed_change_rate",
+    "exner_euler_step",
+    "morphodynamic_wave_speed",
+    "morphodynamic_cfl",
+    "morphodynamic_time_step",
+    "upwind_bedload_flux",
+    "solve_exner_1d",
 ]

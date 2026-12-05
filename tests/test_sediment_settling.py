@@ -248,8 +248,8 @@ def test_scalar_output():
 
 
 def test_public_api():
-    assert len(sediment.__all__) == 82
-    assert len(set(sediment.__all__)) == 82
+    assert len(sediment.__all__) == 94
+    assert len(set(sediment.__all__)) == 94
 
     for name in sediment.__all__:
         assert hasattr(sediment, name)
