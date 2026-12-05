@@ -25,6 +25,20 @@ from fluidmec.sediment.settling import (
     settling_time,
     stokes_settling_velocity,
 )
+from fluidmec.sediment.shields import (
+    bed_shear_stress,
+    critical_bed_shear_stress,
+    critical_shear_velocity,
+    critical_shields_parameter,
+    excess_bed_shear_stress,
+    excess_shields_parameter,
+    incipient_motion_analysis,
+    sediment_mobility_ratio,
+    sediment_motion_status,
+    shear_reynolds_number,
+    shear_velocity,
+    shields_parameter,
+)
 from fluidmec.sediment.solvers import (
     iterative_settling_velocity,
     settling_force_balance,
@@ -54,4 +68,16 @@ __all__ = [
     "terminal_velocity_residual",
     "iterative_settling_velocity",
     "settling_force_balance",
+    "bed_shear_stress",
+    "shear_velocity",
+    "shields_parameter",
+    "critical_shields_parameter",
+    "critical_bed_shear_stress",
+    "critical_shear_velocity",
+    "shear_reynolds_number",
+    "sediment_mobility_ratio",
+    "excess_shields_parameter",
+    "excess_bed_shear_stress",
+    "sediment_motion_status",
+    "incipient_motion_analysis",
 ]
