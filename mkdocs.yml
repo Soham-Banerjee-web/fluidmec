@@ -134,6 +134,7 @@ nav:
     - Rouse Concentration Profiles: api/sediment/rouse.md
     - Erosion and Deposition: api/sediment/exchange.md
     - Morphodynamics and Exner Equation: api/sediment/morphodynamics.md
+    - Sediment Transport Visualisation: api/visualization/sediment.md
   - Engineering Validation: validation.md
   - Development Roadmap: roadmap.md
   - Changelog: changelog.md

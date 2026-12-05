@@ -21,6 +21,20 @@ from .hydrodynamic_plots import (
     plot_member_force_vectors,
     plot_structure_load_history,
 )
+from .sediment_animation import animate_bed_evolution
+from .sediment_plots import (
+    plot_bed_evolution,
+    plot_bedload_transport,
+    plot_morphodynamic_surface,
+    plot_particle_drag,
+    plot_rouse_profiles,
+    plot_sediment_conservation,
+    plot_sediment_dashboard,
+    plot_sediment_exchange,
+    plot_sediment_regime_map,
+    plot_settling_velocity,
+    plot_shields_diagram,
+)
 from .wave_animation import animate_particle_orbits
 from .wave_data import (
     RegularWave,
@@ -67,4 +81,16 @@ __all__ = [
     "plot_load_convergence",
     "plot_member_force_vectors",
     "plot_structure_load_history",
+    "plot_settling_velocity",
+    "plot_particle_drag",
+    "plot_shields_diagram",
+    "plot_sediment_regime_map",
+    "plot_bedload_transport",
+    "plot_rouse_profiles",
+    "plot_sediment_exchange",
+    "plot_bed_evolution",
+    "plot_morphodynamic_surface",
+    "plot_sediment_conservation",
+    "plot_sediment_dashboard",
+    "animate_bed_evolution",
 ]
