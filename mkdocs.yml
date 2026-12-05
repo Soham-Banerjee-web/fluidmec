@@ -132,6 +132,7 @@ nav:
     - Bedload Sediment Transport: api/sediment/bedload.md
     - Suspended Sediment Transport: api/sediment/suspended.md
     - Rouse Concentration Profiles: api/sediment/rouse.md
+    - Erosion and Deposition: api/sediment/exchange.md
   - Engineering Validation: validation.md
   - Development Roadmap: roadmap.md
   - Changelog: changelog.md

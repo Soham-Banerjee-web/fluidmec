@@ -23,6 +23,20 @@ from fluidmec.sediment.drag import (
     sphere_drag_coefficient,
     stokes_drag_coefficient,
 )
+from fluidmec.sediment.exchange import (
+    analytical_exchange_concentration,
+    equilibrium_mass_concentration,
+    erosion_stress_ratio,
+    explicit_exchange_step,
+    krone_deposition_efficiency,
+    krone_deposition_flux,
+    net_sediment_exchange,
+    noncohesive_exchange_fluxes,
+    partheniades_erosion_flux,
+    sediment_exchange_status,
+    simulate_sediment_exchange,
+    van_rijn_reference_concentration,
+)
 from fluidmec.sediment.properties import (
     dimensionless_particle_diameter,
     particle_mass,
@@ -158,4 +172,16 @@ __all__ = [
     "rouse_suspended_discharge",
     "rouse_transport_velocity",
     "multiclass_rouse_concentration",
+    "erosion_stress_ratio",
+    "partheniades_erosion_flux",
+    "krone_deposition_efficiency",
+    "krone_deposition_flux",
+    "van_rijn_reference_concentration",
+    "noncohesive_exchange_fluxes",
+    "net_sediment_exchange",
+    "sediment_exchange_status",
+    "equilibrium_mass_concentration",
+    "analytical_exchange_concentration",
+    "explicit_exchange_step",
+    "simulate_sediment_exchange",
 ]
