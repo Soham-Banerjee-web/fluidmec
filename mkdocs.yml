@@ -130,6 +130,7 @@ nav:
     - Particle Drag and Numerical Solvers: api/sediment/drag.md
     - Shields Parameter and Incipient Motion: api/sediment/shields.md
     - Bedload Sediment Transport: api/sediment/bedload.md
+    - Suspended Sediment Transport: api/sediment/suspended.md
   - Engineering Validation: validation.md
   - Development Roadmap: roadmap.md
   - Changelog: changelog.md
