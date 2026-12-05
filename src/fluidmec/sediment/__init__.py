@@ -58,6 +58,20 @@ from fluidmec.sediment.solvers import (
     settling_force_balance,
     terminal_velocity_residual,
 )
+from fluidmec.sediment.suspended import (
+    equilibrium_concentration_gradient,
+    mass_sediment_concentration,
+    rouse_number,
+    sediment_diffusive_flux,
+    sediment_mixture_density,
+    sediment_settling_flux,
+    sediment_suspension_regime,
+    suspended_sediment_discharge,
+    total_sediment_transport_rate,
+    turbulent_momentum_diffusivity,
+    turbulent_sediment_diffusivity,
+    volumetric_sediment_concentration,
+)
 
 __all__ = [
     "relative_density",
@@ -106,4 +120,16 @@ __all__ = [
     "cumulative_bedload_mass",
     "bulk_sediment_volume",
     "bedload_transport_analysis",
+    "volumetric_sediment_concentration",
+    "mass_sediment_concentration",
+    "sediment_mixture_density",
+    "rouse_number",
+    "sediment_suspension_regime",
+    "turbulent_momentum_diffusivity",
+    "turbulent_sediment_diffusivity",
+    "sediment_settling_flux",
+    "sediment_diffusive_flux",
+    "equilibrium_concentration_gradient",
+    "suspended_sediment_discharge",
+    "total_sediment_transport_rate",
 ]
