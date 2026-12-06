@@ -136,6 +136,8 @@ nav:
     - Erosion and Deposition: api/sediment/exchange.md
     - Morphodynamics and Exner Equation: api/sediment/morphodynamics.md
     - Sediment Transport Visualisation: api/visualization/sediment.md
+  - Buoyancy-Driven Flows:
+    - Fundamentals: api/buoyancy/fundamentals.md
   - Engineering Validation: validation.md
   - Development Roadmap: roadmap.md
   - Changelog: changelog.md
