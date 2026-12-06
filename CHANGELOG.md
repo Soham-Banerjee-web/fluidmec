@@ -1,5 +1,44 @@
 # Changelog
 
+## [0.5.0] - 2026-12-06
+
+### Added
+
+- Buoyancy fundamentals and density stratification.
+- Static and dynamic stability calculations.
+- Two-layer and continuous internal wave mechanics.
+- Gravity currents and Benjamin front propagation theory.
+- Turbulent jets and Gaussian velocity profiles.
+- Pure, forced, thermal and stratified plume models.
+- Euler and fourth-order Runge-Kutta integration.
+- Integral plume numerical solver.
+- Conservative buoyancy advection-diffusion solver.
+- Twelve additional scientific visualization APIs.
+- Scientific benchmarks and convergence verification.
+- Extended API documentation and examples.
+
+### Validation
+
+- 510 public API components.
+- 108 buoyancy-driven flow APIs.
+- 50 scientific visualization APIs.
+- 120 additional APIs since v0.4.0.
+- 7,755 regression tests passed.
+- 99.10% measured statement coverage.
+
+### Compatibility
+
+- Existing public APIs retained.
+- Separate gravity-current densimetric Froude API.
+
+### Limitations
+
+- Reduced-order integral plume models.
+- Periodic scalar transport boundaries.
+- Constant transport coefficients.
+- Not a replacement for full three-dimensional CFD.
+
+
 ## [0.4.0] - 2026-12-05
 
 ### Added
