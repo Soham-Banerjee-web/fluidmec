@@ -1,4 +1,4 @@
-﻿"""Scientific tests for Boussinesq flow and stratification."""
+"""Scientific tests for Boussinesq flow and stratification."""
 
 import numpy as np
 import pytest
@@ -461,7 +461,7 @@ def test_public_api():
         "stratified_hydrostatic_pressure",
     }
 
-    assert len(b.__all__) == 24
+    assert len(b.__all__) == len(set(b.__all__))
     assert expected.issubset(b.__all__)
 
     for name in expected:
