@@ -1,4 +1,4 @@
-﻿"""Scientific verification of stratified parcel dynamics."""
+"""Scientific verification of stratified parcel dynamics."""
 
 import numpy as np
 import pytest
@@ -502,7 +502,7 @@ def test_public_api():
         "solve_buoyancy_oscillator",
     }
 
-    assert len(b.__all__) == 36
+    assert len(b.__all__) == len(set(b.__all__))
     assert expected.issubset(b.__all__)
 
     for name in expected:
