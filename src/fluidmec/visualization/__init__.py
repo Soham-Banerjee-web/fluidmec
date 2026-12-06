@@ -5,6 +5,20 @@ Plotting and animation functions require the optional
 visualization dependency group.
 """
 
+from .buoyancy_plots import (
+    animate_buoyancy_transport,
+    plot_buoyancy_frequency,
+    plot_density_stratification,
+    plot_gravity_current_front,
+    plot_gravity_current_froude,
+    plot_integral_plume,
+    plot_internal_wave_dispersion,
+    plot_internal_wave_interface,
+    plot_jet_centerline_velocity,
+    plot_jet_radial_velocity,
+    plot_pure_plume_radius,
+    plot_pure_plume_velocity,
+)
 from .hydrodynamic_animation import animate_jacket_loading
 from .hydrodynamic_data import (
     hydrodynamic_convergence_data,
@@ -93,4 +107,16 @@ __all__ = [
     "plot_sediment_conservation",
     "plot_sediment_dashboard",
     "animate_bed_evolution",
+    "animate_buoyancy_transport",
+    "plot_buoyancy_frequency",
+    "plot_density_stratification",
+    "plot_gravity_current_front",
+    "plot_gravity_current_froude",
+    "plot_integral_plume",
+    "plot_internal_wave_dispersion",
+    "plot_internal_wave_interface",
+    "plot_jet_centerline_velocity",
+    "plot_jet_radial_velocity",
+    "plot_pure_plume_radius",
+    "plot_pure_plume_velocity",
 ]

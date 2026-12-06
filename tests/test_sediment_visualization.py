@@ -461,8 +461,8 @@ def test_dashboard_invalid_input(solution):
 
 
 def test_visualization_api():
-    assert len(visualization.__all__) == 38
+    assert len(visualization.__all__) == 50
 
-    assert len(set(visualization.__all__)) == 38
+    assert len(set(visualization.__all__)) == 50
 
     assert all(hasattr(visualization, name) for name in visualization.__all__)

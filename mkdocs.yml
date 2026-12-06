@@ -142,3 +142,14 @@ nav:
   - Engineering Validation: validation.md
   - Development Roadmap: roadmap.md
   - Changelog: changelog.md
+  - Buoyancy-Driven Flows - Extended:
+      - Gravity Currents: api/buoyancy/gravity_currents.md
+      - Turbulent Jets: api/buoyancy/jets.md
+      - Pure Plumes: api/buoyancy/plumes.md
+      - Forced and Stratified Plumes: api/buoyancy/forced_plumes.md
+      - Buoyancy Numerical Methods: api/buoyancy/numerics.md
+      - Buoyancy Visualization: api/visualization/buoyancy_plots.md
+
+  - Buoyancy Stability and Internal Waves:
+      - Internal Waves: api/buoyancy/internal_waves.md
+      - Buoyancy Stability: api/buoyancy/stability.md

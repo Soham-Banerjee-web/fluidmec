@@ -536,3 +536,38 @@ Fluidmec is early-stage scientific software provided without warranty. Users are
 Computer Science graduate and MSc Engineering Fluid Mechanics student at Imperial College London. Fluidmec is an independent project connecting scientific computing, software engineering and fluid mechanics; it is not an official Imperial College London product.
 
 [GitHub](https://github.com/Soham-Banerjee-web) · [Fluidmec on PyPI](https://pypi.org/project/fluidmec/) · [Documentation](https://soham-banerjee-web.github.io/fluidmec/)
+
+<!-- fluidmec-release-summary:start -->
+
+## Release v0.5.0
+
+| Module | Public APIs |
+|---|---:|
+| Core Fluid Mechanics | 82 |
+| Wave Mechanics | 91 |
+| Hydrodynamic Loading | 85 |
+| Sediment Transport | 94 |
+| Buoyancy-Driven Flows | 108 |
+| Scientific Visualization | 50 |
+| **Total** | **510** |
+
+### Software verification
+
+- 7,755 automated regression tests passed.
+- 99.10% measured statement coverage.
+- Analytical and numerical verification benchmarks.
+- Scientific visualization and reproducible examples.
+
+### Installation
+
+```bash
+pip install fluidmec==0.5.0
+```
+
+With visualization support:
+
+```bash
+pip install "fluidmec[visualization]==0.5.0"
+```
+
+<!-- fluidmec-release-summary:end -->
