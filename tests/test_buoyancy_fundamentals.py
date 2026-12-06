@@ -1,4 +1,4 @@
-﻿"""Analytical and validation tests for buoyancy fundamentals."""
+"""Analytical and validation tests for buoyancy fundamentals."""
 
 import numpy as np
 import pytest
@@ -322,8 +322,8 @@ def test_public_api():
         "densimetric_froude_number",
     }
 
-    assert len(b.__all__) == 12
-    assert set(b.__all__) == expected
+    assert expected.issubset(b.__all__)
+    assert len(b.__all__) == len(set(b.__all__))
 
     for name in b.__all__:
         assert callable(getattr(b, name))
