@@ -14,6 +14,20 @@ from .fundamentals import (
     reduced_gravity,
     relative_density_anomaly,
 )
+from .stability import (
+    brunt_vaisala_frequency,
+    brunt_vaisala_frequency_squared,
+    buoyancy_oscillation_period,
+    convective_growth_rate,
+    gradient_richardson_number,
+    parcel_displacement,
+    parcel_specific_energy,
+    parcel_vertical_velocity,
+    restoring_acceleration,
+    restoring_force,
+    richardson_stability_status,
+    solve_buoyancy_oscillator,
+)
 from .stratification import (
     boussinesq_parameter,
     boussinesq_validity,
@@ -54,4 +68,16 @@ __all__ = [
     "stratification_status",
     "buoyancy_gradient",
     "stratified_hydrostatic_pressure",
+    "brunt_vaisala_frequency_squared",
+    "brunt_vaisala_frequency",
+    "buoyancy_oscillation_period",
+    "convective_growth_rate",
+    "restoring_acceleration",
+    "restoring_force",
+    "parcel_displacement",
+    "parcel_vertical_velocity",
+    "parcel_specific_energy",
+    "gradient_richardson_number",
+    "richardson_stability_status",
+    "solve_buoyancy_oscillator",
 ]
