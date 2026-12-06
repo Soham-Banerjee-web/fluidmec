@@ -138,6 +138,7 @@ nav:
     - Sediment Transport Visualisation: api/visualization/sediment.md
   - Buoyancy-Driven Flows:
     - Fundamentals: api/buoyancy/fundamentals.md
+    - Stratification: api/buoyancy/stratification.md
   - Engineering Validation: validation.md
   - Development Roadmap: roadmap.md
   - Changelog: changelog.md

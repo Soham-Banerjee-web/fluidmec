@@ -14,6 +14,20 @@ from .fundamentals import (
     reduced_gravity,
     relative_density_anomaly,
 )
+from .stratification import (
+    boussinesq_parameter,
+    boussinesq_validity,
+    buoyancy_gradient,
+    density_gradient,
+    haline_buoyancy,
+    haline_density_anomaly,
+    linear_density_profile,
+    linear_equation_of_state,
+    stratification_status,
+    stratified_hydrostatic_pressure,
+    thermal_buoyancy,
+    thermal_density_anomaly,
+)
 
 __all__ = [
     "archimedes_force",
@@ -28,4 +42,16 @@ __all__ = [
     "parcel_weight",
     "reduced_gravity",
     "relative_density_anomaly",
+    "thermal_density_anomaly",
+    "haline_density_anomaly",
+    "linear_equation_of_state",
+    "thermal_buoyancy",
+    "haline_buoyancy",
+    "boussinesq_parameter",
+    "boussinesq_validity",
+    "linear_density_profile",
+    "density_gradient",
+    "stratification_status",
+    "buoyancy_gradient",
+    "stratified_hydrostatic_pressure",
 ]
