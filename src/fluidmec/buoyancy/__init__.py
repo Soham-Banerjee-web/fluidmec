@@ -14,6 +14,20 @@ from .fundamentals import (
     reduced_gravity,
     relative_density_anomaly,
 )
+from .internal_waves import (
+    continuous_internal_wave_frequency,
+    internal_effective_depth,
+    internal_long_wave_speed,
+    internal_long_wave_velocities,
+    internal_wave_angular_frequency,
+    internal_wave_elevation,
+    internal_wave_energy,
+    internal_wave_energy_flux,
+    internal_wave_group_velocity,
+    internal_wave_phase_velocity,
+    internal_wave_wavenumber,
+    two_layer_long_wave_speed,
+)
 from .stability import (
     brunt_vaisala_frequency,
     brunt_vaisala_frequency_squared,
@@ -80,4 +94,16 @@ __all__ = [
     "gradient_richardson_number",
     "richardson_stability_status",
     "solve_buoyancy_oscillator",
+    "internal_effective_depth",
+    "internal_long_wave_speed",
+    "two_layer_long_wave_speed",
+    "internal_wave_angular_frequency",
+    "internal_wave_phase_velocity",
+    "internal_wave_group_velocity",
+    "internal_wave_wavenumber",
+    "internal_wave_elevation",
+    "internal_long_wave_velocities",
+    "internal_wave_energy",
+    "internal_wave_energy_flux",
+    "continuous_internal_wave_frequency",
 ]
