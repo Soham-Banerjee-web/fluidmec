@@ -79,8 +79,8 @@ docs = [
 
 
 [project.urls]
-Homepage = "https://soham-banerjee-web.github.io/fluidmec/"
-Documentation = "https://soham-banerjee-web.github.io/fluidmec/"
+Homepage = "https://fluidmec.fluidein.com/"
+Documentation = "https://fluidmec.fluidein.com/"
 Repository = "https://github.com/Soham-Banerjee-web/Fluidmec"
 Issues = "https://github.com/Soham-Banerjee-web/Fluidmec/issues"
 Changelog = "https://github.com/Soham-Banerjee-web/Fluidmec/blob/main/CHANGELOG.md"
