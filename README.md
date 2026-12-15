@@ -5,10 +5,10 @@
 [![PyPI](https://img.shields.io/pypi/v/fluidmec)](https://pypi.org/project/fluidmec/)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-blue)](https://pypi.org/project/fluidmec/)
 [![License](https://img.shields.io/github/license/Soham-Banerjee-web/fluidmec)](https://github.com/Soham-Banerjee-web/fluidmec/blob/main/LICENSE)
-[![Documentation](https://img.shields.io/badge/docs-online-blue)](https://soham-banerjee-web.github.io/fluidmec/)
+[![Documentation](https://img.shields.io/badge/docs-online-blue)](https://fluidmec.fluidein.com/)
 [![Development status](https://img.shields.io/badge/status-early%20development-orange)](https://pypi.org/project/fluidmec/)
 
-[Documentation](https://soham-banerjee-web.github.io/fluidmec/) · [PyPI](https://pypi.org/project/fluidmec/) · [Source code](https://github.com/Soham-Banerjee-web/fluidmec) · [Report an issue](https://github.com/Soham-Banerjee-web/fluidmec/issues)
+[Documentation](https://fluidmec.fluidein.com/) · [PyPI](https://pypi.org/project/fluidmec/) · [Source code](https://github.com/Soham-Banerjee-web/fluidmec) · [Report an issue](https://github.com/Soham-Banerjee-web/fluidmec/issues)
 
 ## Overview
 
@@ -227,7 +227,7 @@ Selected governing relationships implemented in Fluidmec:
 | Morison inertia | $f_I=\rho C_M\frac{\pi D^2}{4}a_n$ | Prescribed normal fluid acceleration |
 | Distributed moment | $\mathbf M=\int(\mathbf r-\mathbf r_0)\times\mathbf f\,ds$ | Moment about a specified reference point |
 
-Consult the [API documentation](https://soham-banerjee-web.github.io/fluidmec/) for function-specific assumptions, input constraints and numerical limitations.
+Consult the [API documentation](https://fluidmec.fluidein.com/) for function-specific assumptions, input constraints and numerical limitations.
 
 ## Units and numerical conventions
 
@@ -297,7 +297,7 @@ These are reference targets, not a claim of independent experimental validation.
 
 ## Documentation
 
-The [Fluidmec documentation](https://soham-banerjee-web.github.io/fluidmec/) provides installation guidance, worked examples, API references, engineering validation notes and the development roadmap. Documentation is built using MkDocs and MkDocstrings and deployed through GitHub Actions.
+The [Fluidmec documentation](https://fluidmec.fluidein.com/) provides installation guidance, worked examples, API references, engineering validation notes and the development roadmap. Documentation is built using MkDocs and MkDocstrings and deployed through GitHub Actions.
 
 ## Development setup
 
@@ -535,7 +535,7 @@ Fluidmec is early-stage scientific software provided without warranty. Users are
 
 Computer Science graduate and MSc Engineering Fluid Mechanics student at Imperial College London. Fluidmec is an independent project connecting scientific computing, software engineering and fluid mechanics; it is not an official Imperial College London product.
 
-[GitHub](https://github.com/Soham-Banerjee-web) · [Fluidmec on PyPI](https://pypi.org/project/fluidmec/) · [Documentation](https://soham-banerjee-web.github.io/fluidmec/)
+[GitHub](https://github.com/Soham-Banerjee-web) · [Fluidmec on PyPI](https://pypi.org/project/fluidmec/) · [Documentation](https://fluidmec.fluidein.com/)
 
 <!-- fluidmec-release-summary:start -->
 
